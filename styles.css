@@ -18,7 +18,9 @@ html { -webkit-text-size-adjust: 100%; }
   --todo: #9a5b00;
   --todo-soft: #fbf0dc;
   --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* Plex Mono에는 한글이 없다. 한글은 OS마다 다른 대체 글꼴 대신 본문과 같은 글꼴로 받는다.
+     (띄어쓰기 폭은 Plex Mono의 고정폭 공백이라 넓게 보이는 것이 정상) */
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --gutter: 16px;          /* 좌우 여백: 휴대폰 16 → 태블릿 28 → 데스크톱 32 */
   --section-gap: 44px;     /* 큰 구역 사이 간격 */
   --card-pad: 18px;        /* 사례 박스 안쪽 여백 */
@@ -256,7 +258,7 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
     top: calc(32px + env(safe-area-inset-top, 0px)); margin: 0; padding: 0; background: none; border: 0;
     max-height: calc(100vh - 64px); overflow-y: auto; display: grid; gap: 18px;
   }
-  .side-name { display: block; font-size: 1.2rem; font-weight: 700; color: var(--fg); }
+  .side .side-name { display: block; font-size: 1.2rem; font-weight: 700; color: var(--fg); }
   .side-top { display: grid; gap: 2px; }
   .side-top a { min-height: 32px; font-size: 0.95rem; }
   .side-top a[aria-current="true"] { box-shadow: inset 2px 0 0 var(--accent); padding-left: 10px; }
