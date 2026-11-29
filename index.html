@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261129h">
+<link rel="stylesheet" href="styles.css?v=20261129i">
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -46,6 +46,8 @@
       </ul></details>
     <details><summary>라이너스</summary>
       <ul><li><a href="cases/linus-saml-sso.html">Canvas SAML SSO</a></li></ul></details>
+    <details><summary>메트라이프</summary>
+      <ul><li><a href="cases/metlife-jsp-exposure.html">JSP 소스 노출 차단</a></li><li><a href="cases/metlife-report-access.html">보고서 요청 제한</a></li></ul></details>
     <details><summary>개인 프로젝트 · 서버</summary>
       <ul><li><a href="cases/bookmate-refactoring.html">북메이트 리팩토링</a></li><li><a href="cases/minipc-game-server.html">미니PC 게임 서버 운영</a></li></ul></details>
   </div>
@@ -93,7 +95,7 @@
           <p>건강검진 운영비 정산 배치, 복지카드 대외계(카드사 9곳 전문 송수신), KCP PG 연동, 백오피스 유지보수</p></div>
       </div>
       <div class="tl-row">
-        <div class="tl-when">2023</div>
+        <div class="tl-when">2023.04 – 2023.09</div>
         <div class="tl-what"><strong>에이콘 아카데미</strong> · 웹 개발 부트캠프
           <p>최우수 수료. 팀장으로 독서 모임 서비스 ‘북메이트’ 개발</p></div>
       </div>
@@ -164,6 +166,24 @@
             <div class="card-meta"><span class="tag">연동</span><span>2025.07 – 09</span></div>
             <strong>미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성</strong>
             <p>아직 구현되지 않았던 서명 검증을 붙여, 인증서로 서명을 확인해야 로그인되는 SSO로 완성했습니다.</p>
+            <span class="go">자세히 보기 →</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="group" id="g-metlife">
+        <div class="group-head"><h3>메트라이프생명 · 보험 고객관리</h3><span>2026.04 –</span></div>
+        <div class="cards">
+          <a class="card" href="cases/metlife-jsp-exposure.html">
+            <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 08</span></div>
+            <strong>JSP 소스가 그대로 보이던 원인을 웹서버 설정에서 찾아 막은 일</strong>
+            <p>애플리케이션 필터로 안 막히던 JSP 소스 노출을, 요청 흐름을 따라가 웹서버 설정에서 원인을 찾아 막았습니다.</p>
+            <span class="go">자세히 보기 →</span>
+          </a>
+          <a class="card" href="cases/metlife-report-access.html">
+            <div class="card-meta"><span class="tag">보안 조치</span><span>2026.08 – 09</span></div>
+            <strong>소스를 고칠 수 없는 보고서 솔루션 요청을 웹서버에서 제한해 본 과정</strong>
+            <p>Referer, 요청 메서드, 쿠키, 리버스 프록시 순으로 시도하며 웹서버에서 막을 수 있는 범위를 정리했습니다.</p>
             <span class="go">자세히 보기 →</span>
           </a>
         </div>
