@@ -148,7 +148,8 @@ a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .case-meta .tag { color: var(--accent); }
 .case-body { display: grid; gap: 18px; min-width: 0; }
 .case-body > * { min-width: 0; }
-.case-body h3 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.5rem); font-weight: 700; }
+/* 사례 페이지의 제목은 문서 제목이라 h1. 크기는 홈 이름(h1)보다 작게 둔다. */
+.case-body h1 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.5rem); font-weight: 700; letter-spacing: normal; }
 .case-body > p.lead { color: var(--muted); }
 dl.steps { display: grid; grid-template-columns: 5.2em 1fr; gap: 12px 18px; margin: 0; }
 dl.steps dt { font-weight: 600; font-size: 0.9rem; color: var(--accent); padding-top: 1px; }

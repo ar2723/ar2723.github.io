@@ -14,7 +14,7 @@
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 머리말(약력), 경력 타임라인, "발자취"(회사별 사례 카드), 목차(1100px 이상은 왼쪽 고정 사이드바, 좁으면 상단 메뉴) |
-| `cases/<slug>.html` | 사례 상세. `article.case` 안에 `case-meta`, `h3`, `p.lead`, `dl.steps`(dt/dd) |
+| `cases/<slug>.html` | 사례 상세. `article.case` 안에 `case-meta`, `h1`(페이지 제목), `p.lead`, `dl.steps`(dt/dd) |
 | `404.html` | GitHub Pages가 없는 주소마다 보여 주는 페이지. 경로는 `/`로 시작하는 절대 경로로 쓰고, `styles.css?v=`도 같이 올린다 |
 | `favicon.svg` | 파비콘(강조색 `#1d5c8c` 바탕에 "정"). 모든 HTML이 `/favicon.svg`로 연결 |
 | `styles.css` | 공통 스타일. 휴대폰(~600px)·태블릿(~1024px)·데스크톱 대응, 다크 모드 |
