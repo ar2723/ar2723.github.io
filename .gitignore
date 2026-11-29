@@ -1,0 +1,5 @@
+# AI 도구 로컬 설정 (impeccable 스킬·훅 등)
+.claude/
+.gemini/
+# impeccable 감사 보고서(로컬 기록용). 설정 config.json은 커밋한다.
+.impeccable/audit/

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T07:37:00.415Z",
+        "reason": "Claude triage: .tl-row has padding-block 14px; timeline is a ruled list where text is intentionally not inset horizontally (verified in audit and print render)"
+      }
+    ]
+  }
+}

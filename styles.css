@@ -23,17 +23,20 @@ html { -webkit-text-size-adjust: 100%; }
   --section-gap: 44px;     /* 큰 구역 사이 간격 */
   --card-pad: 18px;        /* 사례 박스 안쪽 여백 */
 }
-@media (prefers-color-scheme: dark) {
+/* 다크 모드는 화면에서만. 인쇄·PDF는 기기 설정과 상관없이 밝은 색으로 나온다. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #12161d; --surface: #1a2029; --fg: #e3e8ef; --muted: #9aa5b5; --line: #2b3340;
     --accent: #7db4e0; --accent-soft: #1d2c3b; --todo: #e7b25c; --todo-soft: #2e2414;
     color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #12161d; --surface: #1a2029; --fg: #e3e8ef; --muted: #9aa5b5; --line: #2b3340;
-  --accent: #7db4e0; --accent-soft: #1d2c3b; --todo: #e7b25c; --todo-soft: #2e2414;
-  color-scheme: dark;
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #12161d; --surface: #1a2029; --fg: #e3e8ef; --muted: #9aa5b5; --line: #2b3340;
+    --accent: #7db4e0; --accent-soft: #1d2c3b; --todo: #e7b25c; --todo-soft: #2e2414;
+    color-scheme: dark;
+  }
 }
 @media (min-width: 601px) { :root { --gutter: 28px; --section-gap: 52px; --card-pad: 26px; } }
 @media (min-width: 1025px) { :root { --gutter: 32px; --section-gap: 56px; --card-pad: 30px; } }
@@ -233,6 +236,7 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
 .side-top { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .side-top a { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.92rem; font-weight: 600; }
 .side-top a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
+@media (pointer: coarse) { .side-top a { min-height: 44px; } }
 [id] { scroll-margin-top: 72px; }
 
 @media (min-width: 1100px) {
@@ -255,4 +259,47 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
   .side-cases details ul { display: grid; gap: 2px; margin: 2px 0 6px 5px; padding-left: 12px; border-left: 1px solid var(--line); }
   .side-cases details a { display: block; padding: 3px 0; font-size: 0.82rem; line-height: 1.45; }
   [id] { scroll-margin-top: 24px; }
+}
+
+/* ── 인쇄·PDF ─────────────────────────────
+   종이에서는 누를 수 없으니 목차·돌아가기 링크는 빼고, 사례 카드에는 주소를 적는다.
+   카드·경력 행·그림은 쪽 경계에서 잘리지 않게 한다. */
+@page {
+  size: A4; margin: 16mm 15mm 18mm;
+  @bottom-left { content: "ar2723.github.io"; font: 8pt "IBM Plex Mono", monospace; color: #5a6475; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "IBM Plex Mono", monospace; color: #5a6475; }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --section-gap: 9mm; --card-pad: 0; }
+  body { padding: 0; font-size: 10pt; line-height: 1.6; orphans: 3; widows: 3; }
+  /* grid 안에서는 Chrome이 쪽 나눔 규칙을 잘 지키지 않아, 큰 묶음은 block 흐름으로 바꾼다 */
+  .wrap, section, .groups, .group { display: block; max-width: none; }
+  .group-head { margin-bottom: 3mm; }
+  .wrap > * + *, .case-page .wrap > * + * { margin-top: var(--section-gap); }
+  section > h2 { margin-bottom: 4mm; }
+  .group + .group { margin-top: 6mm; }
+
+  .side, .back, .card .go { display: none !important; }
+
+  h1, h2, h3, .group-head, dl.steps dt { break-after: avoid; }
+  .tl-row, a.card, .flows figure, .shot, .numbers, dl.profile, .stack { break-inside: avoid; }
+
+  .chip { padding: 1px 6px; }
+
+  /* 사례 카드: 2열, 맨 아래에 실제 주소 */
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  a.card { padding: 10px 12px; gap: 4px; border-radius: 4px; }
+  a.card::after {
+    content: "ar2723.github.io/" attr(href);
+    font-family: var(--font-mono); font-size: 7.5pt; color: var(--muted); word-break: break-all;
+  }
+
+  /* 사례 상세: 상자를 걷어 내고 종이 폭을 본문에 모두 쓴다 */
+  .case { padding: 0; border: 0; border-radius: 0; }
+  .case-meta { padding-bottom: 3mm; border-bottom: 1px solid var(--line); }
+  .flows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flows a, .shot a { border-color: var(--line); }
+
+  /* 코드 블록: 가로 스크롤 대신 줄을 접어 끝까지 찍는다 */
+  .code { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 7.5pt; }
 }
