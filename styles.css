@@ -187,6 +187,10 @@ dl.steps li + li { margin-top: 6px; }
 .code code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
 .code .mask { background: var(--todo-soft); color: var(--todo); border-radius: 3px; padding: 0 4px; }
 .code .c { color: var(--muted); }
+/* .code.wrap: 코드가 아닌 번호 매긴 단계 설명. 가로 스크롤 대신 줄을 접고, 이어지는 줄은 번호 폭만큼 들여 쓴다.
+   줄마다 <span class="ln">으로 감싼다(XML 같은 실제 코드는 .wrap 없이 가로 스크롤). */
+.code.wrap { white-space: pre-wrap; overflow-x: visible; word-break: keep-all; overflow-wrap: anywhere; }
+.code.wrap .ln { display: block; padding-left: 3ch; text-indent: -3ch; }
 
 /* 돌아가기 링크: 손가락으로 누르기 쉽게 터치 영역을 넉넉히 */
 .back {

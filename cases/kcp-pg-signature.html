@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261129f">
+<link rel="stylesheet" href="../styles.css?v=20261129g">
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
@@ -52,13 +52,7 @@
           <dd>같은 문제를 다시 겪지 않도록 서명 모듈과 개념을 블로그에 정리했습니다.<br><a href="https://velog.io/@ar2723/Java-SHA256withRSA-%EC%84%9C%EB%AA%85%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9D%B8%EC%BD%94%EB%94%A9-%EC%B2%98%EB%A6%AC" target="_blank" rel="noopener">Velog: SHA256withRSA 서명데이터 인코딩 처리<span class="sr-only"> (새 탭)</span></a></dd>
         </dl>
         <figure class="xml">
-<pre class="code"><code><span class="c">// 서명을 만드는 순서 (상세 코드는 블로그 글 참고)</span>
-1. PEMParser 로 암호화된 개인키(PKCS#8) 읽기
-2. 받은 비밀번호로 개인키 복호화        → PrivateKeyInfo
-3. DER 바이트로 바꿔 RSA PrivateKey 생성 → KeyFactory.getInstance("RSA")
-4. Signature.getInstance("SHA256withRSA") 를 개인키로 초기화
-5. 서명 대상 데이터를 넣고 서명 생성
-6. 서명 결과를 Base64 문자열로 인코딩해 요청 파라미터로 전달</code></pre>
+<pre class="code wrap"><code><span class="ln c">// 서명을 만드는 순서 (상세 코드는 블로그 글 참고)</span><span class="ln">1. PEMParser 로 암호화된 개인키(PKCS#8) 읽기</span><span class="ln">2. 받은 비밀번호로 개인키 복호화        → PrivateKeyInfo</span><span class="ln">3. DER 바이트로 바꿔 RSA PrivateKey 생성 → KeyFactory.getInstance("RSA")</span><span class="ln">4. Signature.getInstance("SHA256withRSA") 를 개인키로 초기화</span><span class="ln">5. 서명 대상 데이터를 넣고 서명 생성</span><span class="ln">6. 서명 결과를 Base64 문자열로 인코딩해 요청 파라미터로 전달</span></code></pre>
           <figcaption>암호화된 개인키에서 전자서명 값을 만들기까지의 단계입니다.</figcaption>
         </figure>
       </div>
