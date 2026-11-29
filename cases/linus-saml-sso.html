@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261129g">
+<link rel="stylesheet" href="../styles.css?v=20261129h">
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
@@ -57,7 +57,7 @@
           <figcaption>Canvas 관리자 화면의 SAML 설정. 포털 서버 주소(IdP)와 로그인·로그아웃 주소, 인증서 지문을 등록해 Canvas가 서명을 검증하게 했습니다. 회사 Canvas 주소와 인증서 지문은 가렸습니다. <span class="hint">(누르면 크게 보기)</span></figcaption>
         </figure>
         <figure class="xml">
-<pre class="code"><code><span class="c">&lt;!-- ③ Canvas → 포털 서버: 인증 요청 (SAML Request) --&gt;</span>
+<pre class="code" tabindex="0" role="region" aria-label="③ SAML 인증 요청 XML 예시, 가로로 스크롤"><code><span class="c">&lt;!-- ③ Canvas → 포털 서버: 인증 요청 (SAML Request) --&gt;</span>
 &lt;samlp:AuthnRequest xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
     xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
     AssertionConsumerServiceURL="https://<span class="mask">회사 Canvas 주소</span>/login/saml"
@@ -73,7 +73,7 @@
           <figcaption>Canvas가 포털 서버로 보내는 인증 요청입니다. 서버는 이 요청을 검증하고 디코딩해서 필요한 값을 꺼냅니다.</figcaption>
         </figure>
         <figure class="xml">
-<pre class="code"><code><span class="c">&lt;!-- ④ 포털 서버 → Canvas: 서명한 인증 응답 (SAML Response, 주요 부분) --&gt;</span>
+<pre class="code" tabindex="0" role="region" aria-label="④ SAML 인증 응답 XML 예시, 가로로 스크롤"><code><span class="c">&lt;!-- ④ 포털 서버 → Canvas: 서명한 인증 응답 (SAML Response, 주요 부분) --&gt;</span>
 &lt;samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
     Destination="https://<span class="mask">회사 Canvas 주소</span>/courses/<span class="mask">과제 경로</span>"
     InResponseTo="_0e56494a-883d-4092-82ba-d746ace011b3" Version="2.0"&gt;

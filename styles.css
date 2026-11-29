@@ -184,6 +184,8 @@ dl.steps li + li { margin-top: 6px; }
   font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--fg);
   word-break: normal; overflow-wrap: normal; tab-size: 2;
 }
+/* 가로 스크롤 코드 블록은 tabindex="0"으로 키보드 포커스를 받아 화살표 키로 밀 수 있다 */
+.code:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .code code { background: none; padding: 0; font-size: inherit; border-radius: 0; }
 .code .mask { background: var(--todo-soft); color: var(--todo); border-radius: 3px; padding: 0 4px; }
 .code .c { color: var(--muted); }
