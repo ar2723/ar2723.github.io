@@ -23,7 +23,7 @@
 ## 수정 규칙
 
 - **사례를 추가·삭제하거나 제목을 바꾸면 세 곳을 함께 고친다**: `cases/<slug>.html`, `index.html`의 회사별 카드(`div.group#g-...`), 사이드바 `div.side-cases`의 `details` 안 링크.
-- **사례 페이지 `<head>`에는 Open Graph 메타를 둔다**: `og:title`은 `<title>`과 같게, `og:description`은 `index.html` 카드의 요약 문장과 같게, `og:url`·`canonical`은 `https://ar2723.github.io/cases/<slug>.html`. 제목·요약을 바꾸면 여기도 같이 고친다.
+- **사례 페이지 `<head>`에는 Open Graph 메타를 둔다**: `og:title`은 `<title>`과 같게, `og:description`은 `index.html` 카드의 요약 문장과 같게, `og:url`·`canonical`은 `https://ar2723.github.io/cases/<slug>.html`. 제목·요약을 바꾸면 여기도 같이 고친다. 미리보기 이미지는 모든 페이지 공통 `images/og.png`(원본 `images/og-card.html`을 1200×630으로 캡처)이고 `twitter:card`는 `summary_large_image`.
 - **`styles.css`를 고치면 모든 HTML의 `styles.css?v=` 값을 올린다**(브라우저 캐시 때문에 안 바뀌어 보임).
 - 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다. 긴 코드는 `.code` 블록(가로 스크롤)에 넣는다.
 - 화면 확인: `jwebserver`(JDK 포함)로 로컬에 띄우고 Chrome에서 iframe 폭(390/820px)을 바꿔 본다. 창 크기 조절은 최대화 상태라 안 먹을 수 있다.
