@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환 · 정세영</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ar2723.github.io/cases/metlife-ping-sso.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정세영 개발 포트폴리오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://ar2723.github.io/cases/metlife-ping-sso.html">
+<meta property="og:title" content="Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환 · 정세영">
+<meta property="og:description" content="다른 시스템에서 들어오는 기존 경로는 그대로 둔 채, 로그인을 Ping의 Authorization Code 방식 SSO로 바꿨습니다.">
+<meta property="og:image" content="https://ar2723.github.io/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="정세영 · Java/Spring 백엔드 개발자 · 3년차">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../styles.css?v=20261129i">
+</head>
+<body class="case-page">
+<main class="wrap" id="main">
+  <a class="back" href="../index.html#cases">← 포트폴리오로 돌아가기</a>
+    <article class="case">
+      <div class="case-meta">
+        <span class="tag">연동</span>
+        <span>2026.11 –</span>
+        <span>OIDC</span>
+        <span>Spring 3 · WebSphere</span>
+      </div>
+      <div class="case-body">
+        <h1>Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환</h1>
+        <p class="lead">Java 1.8, Spring 3.2(XML 설정), WebSphere 위에서 도는 고객 민원 처리 시스템의 로그인을 사내 통합 인증(Ping, OIDC)으로 바꾸는 작업을 맡았습니다. 다른 시스템에서 이 시스템의 특정 화면으로 바로 들어오는 기존 경로가 있어서, 그 경로는 건드리지 않고 로그인 방식만 바꾸는 게 조건이었습니다. 개발자 테스트를 마쳤고, 사용자 테스트를 거쳐 12월 9일 운영에 반영할 예정입니다.</p>
+        <dl class="steps">
+          <dt>진입점</dt>
+          <dd>처음에는 첫 화면(<code>index.jsp</code>) 요청을 컨트롤러에서 가로채려 했습니다. 하지만 <code>*.jsp</code>는 JSP 서블릿이 받고 DispatcherServlet은 <code>*.do</code> 같은 확장자만 받는 구조라, 매핑 우선순위상 컨트롤러로는 잡을 수 없었습니다. 필터를 새로 만드는 대신, 첫 화면이 기존 로그인 팝업 대신 SSO 로그인 컨트롤러로 이동하게 했습니다.</dd>
+
+          <dt>로그인 흐름</dt>
+          <dd><ul>
+            <li>Authorization Code 방식으로 구현했습니다. 브라우저 리다이렉트에는 시크릿을 넣지 않고, 시크릿은 서버가 Ping에 직접 토큰을 교환할 때만 씁니다.</li>
+            <li>IHS 뒤에 있어서 <code>request.getScheme()</code>·<code>getServerName()</code>으로 만든 주소는 외부 주소와 다를 수 있습니다. 그래서 콜백 주소는 외부 기준 절대 주소를 설정 파일에 두고 주입받게 했습니다.</li>
+            <li>로그인 이후에는 토큰을 쓰지 않고, 기존처럼 세션으로 로그인 상태를 관리합니다. 기존 로그인 처리 메서드를 그대로 호출해 권한 처리 등 이후 흐름을 바꾸지 않았습니다.</li>
+          </ul></dd>
+
+          <dt>기존 경로</dt>
+          <dd>다른 시스템에서 들어오는 기존 SSO 진입 경로는 그대로 두고, 그 안에서 이동할 목적 화면 정보를 세션에 저장한 뒤 Ping 로그인으로 넘기게 했습니다. 콜백에서는 이 정보를 다시 만들지 않습니다. 콜백 요청에는 인증 코드와 state만 있어서, 다시 만들면 저장해 둔 목적 화면을 덮어쓰기 때문입니다.</dd>
+
+          <dt>로그아웃</dt>
+          <dd>시스템 세션만 지우면 Ping 쪽 로그인 세션이 남아 있어 바로 다시 자동 로그인됐습니다. Ping 로그아웃까지 호출해야 했는데, 로그아웃 화면은 프레임워크가 세션을 지운 뒤에 열려서 세션으로는 SSO로 로그인했는지 알 수 없었습니다. 로그인 성공 시 표시용 쿠키를 발급하고, 로그아웃 화면에서 이 쿠키가 있으면 쿠키를 지운 뒤 Ping 로그아웃을 호출하도록 했습니다. 쿠키 이름은 대소문자를 구분해서, 발급하는 곳과 확인하는 곳의 이름을 맞추는 데서 한 번 막혔습니다.</dd>
+
+          <dt>화면</dt>
+          <dd><ul>
+            <li>세션 만료 안내에 쓰던 기존 로그인 팝업 화면을 재활용했습니다. SSO 모드에서는 기존 로그인 입력란을 서버에서 처음부터 숨겼습니다. 화면이 뜬 뒤 JS로 숨기면 잠깐 보였기 때문입니다.</li>
+            <li>공통 알림 함수가 콜백 없이 바로 반환돼서, 안내 문구가 보이기도 전에 페이지가 이동했습니다. jQuery UI 대화상자의 닫힘 이벤트(<code>dialogclose</code>)에서 이동하게 바꾸고, 안전장치로 타이머를 뒀습니다. 오래된 IE 호환을 위해 <code>let</code> 대신 <code>var</code>를 썼습니다.</li>
+          </ul></dd>
+
+          <dt>해결한 오류</dt>
+          <dd><ul>
+            <li><strong>인증 요청 400</strong>: Ping에 등록한 콜백 주소와 실제 주소가 포트 하나 차이로 달랐습니다. 등록값과 완전히 같게 맞췄습니다.</li>
+            <li><strong>콜백 401</strong>: 서버 로그에 SSL 핸드셰이크 실패가 있었습니다. WAS 트러스트 스토어에 Ping 서버 인증서의 루트 인증서가 없어 토큰 교환이 실패한 것이라, WAS 콘솔에서 서명자 인증서를 추가하고 재시작했습니다.</li>
+            <li><strong>쿠키 HttpOnly 컴파일 오류</strong>: 프로젝트가 Servlet 2.5 API라 <code>setHttpOnly</code>가 없었습니다. WAS 버전에 맞는 Servlet API로 올리거나 <code>Set-Cookie</code> 헤더를 직접 쓰는 방법을 정리했습니다.</li>
+          </ul></dd>
+
+          <dt>운영 준비</dt>
+          <dd>한 번에 바꾸지 않고, 운영에는 기존 LDAP 로그인을 그대로 둔 채 SSO를 함께 반영합니다. 12월 말 운영계에서 검증한 뒤 SSO로 완전히 전환할 계획입니다. 운영 WAS 트러스트 스토어에 운영 Ping 인증서 등록, 운영 콜백·로그아웃 주소 등록, 환경별 SSO 모드 전환을 반영 항목으로 정리했습니다. 다른 시스템에서 진입(목적 화면 있음·없음), 직접 진입, 없는 계정, 로그아웃 후 재접속, 기존 방식 로그인, 세션 만료, 팝업 차단까지 9가지 시나리오로 개발자 테스트를 진행했습니다.</dd>
+
+          <dt>남긴 것</dt>
+          <dd><ul>
+            <li>레거시 위에 새 인증을 얹을 때는 요청이 어느 서블릿·필터·컨트롤러를 거치는지부터 확인해야 어디에 코드를 둘지 정할 수 있었습니다.</li>
+            <li>리다이렉트가 여러 번 이어지는 흐름은 개발자 도구에서 Preserve log를 켜고 처음부터 끝까지 따라가며 확인했습니다.</li>
+          </ul></dd>
+        </dl>
+
+        <figure class="xml">
+<pre class="code wrap"><code><span class="ln c">// 바꾼 로그인 흐름 (OIDC Authorization Code)</span><span class="ln">1. 첫 화면 또는 기존 SSO 진입 경로 → SSO 로그인 컨트롤러</span><span class="ln">2. state·nonce를 만들고 Ping 인증 화면으로 리다이렉트</span><span class="ln">3. 사용자가 Ping에서 로그인 → 인증 코드와 state를 들고 콜백으로 돌아옴</span><span class="ln">4. 서버가 시크릿으로 Ping에 토큰 교환 → id_token에서 사용자 ID 확인</span><span class="ln">5. 기존 로그인 처리로 세션 생성 → 목적 화면 또는 메인으로 이동</span></code></pre>
+          <figcaption>브라우저에는 인증 코드만 오가고, 시크릿과 토큰 교환은 서버에서만 일어나는 구조입니다.</figcaption>
+        </figure>
+      </div>
+    </article>
+  <a class="back" href="../index.html#cases">← 포트폴리오로 돌아가기</a>
+</main>
+</body>
+</html>

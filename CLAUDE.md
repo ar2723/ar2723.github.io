@@ -40,5 +40,5 @@
 ## 보류 중인 것
 
 - 숨겨 둔 "운영 원칙" 섹션(`index.html`의 `section[hidden]`): 사용자가 보류 결정.
-- 메트라이프 개발·유지보수 건, 보안 취약점 조치: 사용자가 먼저 리스트로 정리한 뒤 사례로 추가한다. `cases/metlife-jsp-exposure.html`(JSP 소스 노출)과 `cases/metlife-report-access.html`(보고서 요청 제한)은 추가함. 보고서 건은 아직 미해결이라, 과정만 일반론으로 쓰고 현재 뚫린 경로는 쓰지 않았다. 해결되면 결과를 보강한다.
+- 메트라이프 개발·유지보수 건, 보안 취약점 조치: 사용자가 먼저 리스트로 정리한 뒤 사례로 추가한다. `cases/metlife-jsp-exposure.html`(JSP 소스 노출)과 `cases/metlife-report-access.html`(보고서 요청 제한)은 추가함. 보고서 건은 아직 미해결이라, 과정만 일반론으로 쓰고 현재 뚫린 경로는 쓰지 않았다. 해결되면 결과를 보강한다. `metlife-java21-boot4.html`(마이데이터 API Java 21·Boot 4 전환, 개발계·연계 테스트 남음)과 `metlife-ping-sso.html`(VOC Ping OIDC SSO 전환, 2026-12-09 LDAP 병행 운영 반영 → 12월 말 운영 검증 후 완전 전환 예정)은 진행 중인 작업이라 초안이다. 원본은 Google Drive의 Claude 대화 정리 md 파일이고, 사용자가 이후 세션에서 내용을 채우고 고친다. 미확인 보안 점검 항목(state·id_token 검증, 세션 고정 등)은 쓰지 않았다.
 - 미니PC 서버 보안 조치 4~6번은 북메이트 저장소 작업이다. 고친 뒤 `cases/minipc-game-server.html`의 보안 조치 목록에 추가한다.

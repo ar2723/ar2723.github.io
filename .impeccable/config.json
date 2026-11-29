@@ -11,6 +11,24 @@
         ],
         "createdAt": "2026-11-29T07:37:00.415Z",
         "reason": "Claude triage: .tl-row has padding-block 14px; timeline is a ruled list where text is intentionally not inset horizontally (verified in audit and print render)"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "cases/metlife-java21-boot4.html"
+        ],
+        "createdAt": "2026-11-29T08:50:09.772Z",
+        "reason": "Claude: case pages use sitewide sentence-style h1 (same as all existing cases/*.html), sized by shared styles.css"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "cases/metlife-ping-sso.html"
+        ],
+        "createdAt": "2026-11-29T08:50:09.894Z",
+        "reason": "Claude: case pages use sitewide sentence-style h1 (same as all existing cases/*.html), sized by shared styles.css"
       }
     ]
   }
