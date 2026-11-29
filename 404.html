@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>페이지를 찾을 수 없습니다 · 정세영</title>
+<!-- GitHub Pages는 없는 주소 어디서든 이 파일을 보여 주므로, 경로는 모두 / 로 시작하는 절대 경로로 쓴다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=20261129b">
+<style>
+  .nf-path { font-size: 0.9rem; color: var(--muted); }
+  .nf-links { display: grid; justify-items: start; }
+</style>
+</head>
+<body class="case-page">
+<main class="wrap" id="main">
+  <header>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p class="role">주소가 바뀌었거나 잘못 입력된 것 같습니다. 사례는 모두 첫 화면의 ‘발자취’에 모여 있습니다.</p>
+    <p class="nf-path" id="req" hidden>요청한 주소: <code></code></p>
+  </header>
+  <nav class="nf-links" aria-label="이동할 곳">
+    <a class="back" href="/#cases">← 발자취(사례 목록) 보기</a>
+    <a class="back" href="/">← 포트폴리오 첫 화면으로</a>
+  </nav>
+</main>
+<script>
+(() => {
+  const el = document.getElementById("req");
+  let path = location.pathname;
+  try { path = decodeURI(path); } catch (_) { /* 잘못 인코딩된 주소는 그대로 보여 준다 */ }
+  el.querySelector("code").textContent = path;
+  el.hidden = false;
+})();
+</script>
+</body>
+</html>
