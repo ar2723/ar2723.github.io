@@ -53,15 +53,15 @@
           <figcaption>직접 작성한 SSO 인증 구조도. ① 포털 화면에서 과제 링크를 누르면 포털 서버로 요청 ② 서버가 Canvas에 SSO 로그인 요청 ③ Canvas가 포털 서버로 인증 요청 ④ 서버가 서명한 인증 응답과 이동할 페이지 주소를 Canvas로 전달 <span class="hint">(누르면 크게 보기)</span></figcaption>
         </figure>
         <figure class="shot">
-          <a href="../images/canvas-saml-settings.png" target="_blank" rel="noopener"><img src="../images/canvas-saml-settings.png" alt="Canvas 관리자 인증 설정 화면: IdP Entity ID, Log On URL, Log Out URL, 인증서 지문, Login Attribute 항목. 회사 Canvas 주소와 인증서 지문은 가림" loading="lazy" width="997" height="604"><span class="sr-only">(새 탭에서 크게 보기)</span></a>
-          <figcaption>Canvas 관리자 화면의 SAML 설정. 포털 서버 주소(IdP)와 로그인·로그아웃 주소, 인증서 지문을 등록해 Canvas가 서명을 검증하게 했습니다. 회사 Canvas 주소와 인증서 지문은 가렸습니다. <span class="hint">(누르면 크게 보기)</span></figcaption>
+          <a href="../images/canvas-saml-settings.png" target="_blank" rel="noopener"><img src="../images/canvas-saml-settings.png" alt="Canvas 관리자 인증 설정 화면: IdP Entity ID, Log On URL, Log Out URL, 인증서 지문, Login Attribute 항목. 회사 Canvas 주소, 포털 서버 주소, 인증서 지문은 가림" loading="lazy" width="997" height="604"><span class="sr-only">(새 탭에서 크게 보기)</span></a>
+          <figcaption>Canvas 관리자 화면의 SAML 설정. 포털 서버 주소(IdP)와 로그인·로그아웃 주소, 인증서 지문을 등록해 Canvas가 서명을 검증하게 했습니다. 회사 Canvas 주소, 포털 서버 주소, 인증서 지문은 가렸습니다. <span class="hint">(누르면 크게 보기)</span></figcaption>
         </figure>
         <figure class="xml">
 <pre class="code" tabindex="0" role="region" aria-label="③ SAML 인증 요청 XML 예시, 가로로 스크롤"><code><span class="c">&lt;!-- ③ Canvas → 포털 서버: 인증 요청 (SAML Request) --&gt;</span>
 &lt;samlp:AuthnRequest xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
     xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
     AssertionConsumerServiceURL="https://<span class="mask">회사 Canvas 주소</span>/login/saml"
-    Destination="http://localhost:3050/api/v1/saml/login.do"
+    Destination="<span class="mask">포털 서버 로그인 주소</span>"
     ID="_17fd58ae-2812-47cd-968d-4674dbded9be"
     IssueInstant="2025-08-12T04:09:46Z"
     ProtocolBinding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
@@ -77,12 +77,12 @@
 &lt;samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
     Destination="https://<span class="mask">회사 Canvas 주소</span>/courses/<span class="mask">과제 경로</span>"
     InResponseTo="_0e56494a-883d-4092-82ba-d746ace011b3" Version="2.0"&gt;
-  &lt;saml:Issuer&gt;http://localhost:3050/api/v1/saml/login.do&lt;/saml:Issuer&gt;
+  &lt;saml:Issuer&gt;<span class="mask">포털 서버 로그인 주소</span>&lt;/saml:Issuer&gt;
   &lt;samlp:Status&gt;
     &lt;samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success"/&gt;
   &lt;/samlp:Status&gt;
   &lt;saml:Assertion ID="_95c9c466-3204-44a0-9254-1e893bb6edc4" Version="2.0"&gt;
-    &lt;saml:Issuer&gt;http://localhost:3050/api/v1/saml/login.do&lt;/saml:Issuer&gt;
+    &lt;saml:Issuer&gt;<span class="mask">포털 서버 로그인 주소</span>&lt;/saml:Issuer&gt;
     <span class="c">&lt;!-- Issuer 바로 다음에 전자서명이 들어가야 Canvas가 검증한다 --&gt;</span>
     &lt;ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"&gt;
       &lt;ds:SignedInfo&gt; … &lt;/ds:SignedInfo&gt;
@@ -103,7 +103,7 @@
     &lt;/saml:Conditions&gt;
   &lt;/saml:Assertion&gt;
 &lt;/samlp:Response&gt;</code></pre>
-          <figcaption>포털 서버가 템플릿으로 만들고 전자서명해서 Canvas로 돌려주는 인증 응답입니다. Canvas는 등록된 인증서로 서명을 확인한 뒤 NameID의 사용자로 로그인시킵니다. 회사 Canvas 주소, 과제 경로, 사용자 ID는 가렸습니다.</figcaption>
+          <figcaption>포털 서버가 템플릿으로 만들고 전자서명해서 Canvas로 돌려주는 인증 응답입니다. Canvas는 등록된 인증서로 서명을 확인한 뒤 NameID의 사용자로 로그인시킵니다. 회사 Canvas 주소, 포털 서버 주소, 과제 경로, 사용자 ID는 가렸습니다.</figcaption>
         </figure>
       </div>
     </article>
