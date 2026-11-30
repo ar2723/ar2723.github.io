@@ -27,7 +27,7 @@
 - **`styles.css`를 고치면 모든 HTML의 `styles.css?v=` 값을 올린다**(브라우저 캐시 때문에 안 바뀌어 보임).
 - 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다. 긴 코드는 `.code` 블록(가로 스크롤)에 넣는다.
 - **코드 블록 두 종류**: 실제 코드(XML 등)는 `<pre class="code" tabindex="0" role="region" aria-label="… 예시, 가로로 스크롤">`(키보드로 밀어 보기). 번호 매긴 단계 설명은 `<pre class="code wrap">`에 줄마다 `<span class="ln">`(좁은 화면에서 줄을 접고 번호 폭만큼 들여 씀).
-- **간결하게 쓰기**: 단계(`dd`)마다 처음 보이는 내용은 핵심 2~3줄로 두고, 원인·대응 같은 세부는 그 아래 `<details class="more"><summary>자세히</summary><ul>…</ul></details>`에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다. (북메이트 2개·미니PC에 먼저 적용)
+- **간결하게 쓰기**: 단계(`dd`)마다 처음 보이는 내용은 핵심 2~3줄로 두고, 원인·대응 같은 세부는 그 아래 `<details class="more"><summary>자세히</summary><ul>…</ul></details>`에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다.
 - **새 탭 링크**: `target="_blank"` 링크에는 `<span class="sr-only">(새 탭)</span>`을 붙이고, 캡션의 "누르면 크게 보기"는 `<span class="hint">`로 감싼다(인쇄 시 숨김).
 - 화면 확인: `jwebserver`(JDK 포함)로 로컬에 띄우고 Chrome에서 iframe 폭(390/820px)을 바꿔 본다. 창 크기 조절은 최대화 상태라 안 먹을 수 있다.
 

@@ -38,36 +38,40 @@
         <p class="lead">보안 점검에서 지적된 JSP 소스 노출을, 요청 흐름을 따라가 웹서버 설정에서 원인을 찾아 막았습니다. 오래된 Spring·JSP 시스템이었고, 웹서버(IHS)와 WAS(WebSphere)가 나뉜 구조를 처음 다뤄 보면서 요청이 어디서 처리되는지부터 하나씩 확인해 나갔습니다.</p>
         <dl class="steps">
           <dt>문제</dt>
-          <dd>정상 경로(<code>/앱경로/index.jsp</code>)로 들어가면 로그인 화면이 뜨는데, 앱 경로를 빼고 도메인 바로 아래로 요청하면 JSP 파일의 소스 코드가 텍스트로 내려왔습니다. 찾아보니 로그인 디렉터리의 JSP처럼 WebContent 아래 파일 대부분이 같은 방식으로 보였습니다.</dd>
+          <dd>앱 경로를 빼고 도메인 바로 아래로 요청하면 JSP 소스 코드가 텍스트로 내려왔습니다. WebContent 아래 파일 대부분이 같은 상태였습니다.</dd>
 
           <dt>첫 시도</dt>
-          <dd>처음에는 애플리케이션 문제라고 보고 Spring 쪽에서 막으려 했습니다.
+          <dd>Spring 필터와 <code>web.xml</code> 접근 제한으로 막으려 했지만 효과가 없었습니다. 필터가 안 걸린다면 요청이 애플리케이션까지 오지 않는 것일 수 있다고 보고 방향을 바꿨습니다.
+          <details class="more"><summary>자세히</summary>
             <ul>
-              <li><code>web.xml</code>에 걸린 필터 프록시(<code>DelegatingFilterProxy</code>)의 URL 패턴에 해당 경로를 추가했습니다. 설정에는 있지만 실제 클래스가 없는 필터도 있어서, 필터 클래스를 직접 만들어 등록해 봤습니다.</li>
+              <li><code>DelegatingFilterProxy</code>의 URL 패턴에 해당 경로를 추가했습니다. 설정에는 있지만 실제 클래스가 없는 필터도 있어서 직접 만들어 등록해 봤습니다.</li>
               <li><code>web.xml</code>에 <code>security-constraint</code>로 접근 제한을 걸어 봤습니다.</li>
             </ul>
-            둘 다 효과가 없었습니다. 필터가 안 걸린다는 건 요청이 애플리케이션까지 오지 않는다는 뜻일 수 있다고 보고, 방향을 바꿨습니다.</dd>
+          </details></dd>
 
-          <dt>원인 찾기</dt>
-          <dd>앞단의 웹서버 설정을 열어 요청 흐름을 따라갔습니다.
+          <dt>원인</dt>
+          <dd>웹서버(IHS)가 앱 경로가 아닌 요청을 WAS로 넘기지 않고, war 폴더에서 JSP 파일을 텍스트로 직접 내려주고 있었습니다.
+          <details class="more"><summary>자세히</summary>
             <ul>
               <li>IHS의 <code>DocumentRoot</code>가 배포된 war 폴더를 가리키고 있었습니다.</li>
-              <li>WebSphere 플러그인 설정(<code>plugin-cfg.xml</code>)의 <code>UriGroup</code>에는 앱 경로(<code>/앱경로/*</code>)만 WAS로 넘기게 되어 있었습니다.</li>
-              <li>그래서 앱 경로가 아닌 요청은 WAS로 가지 않고, IHS가 war 폴더에서 JSP 파일을 일반 텍스트 파일처럼 읽어 그대로 내려주고 있었습니다.</li>
+              <li>WebSphere 플러그인 설정(<code>plugin-cfg.xml</code>)은 앱 경로(<code>/앱경로/*</code>)만 WAS로 넘기게 되어 있었습니다.</li>
+              <li>기존 설정에는 <code>WEB-INF</code>·<code>META-INF</code> 디렉터리만 막는 규칙이 있고, 그 바깥 JSP를 막는 규칙은 없었습니다.</li>
             </ul>
-            <code>/WEB-INF/</code> 아래 파일은 막혀 있어서 확인해 보니, 기존 설정에 <code>WEB-INF</code>·<code>META-INF</code> 디렉터리만 막는 규칙이 있고 그 바깥 JSP를 막는 규칙은 없었습니다.</dd>
+          </details></dd>
 
           <dt>조치</dt>
-          <dd><ul>
-            <li>IHS 설정에 <code>.jsp</code> 확장자 직접 요청을 거부하는 <code>FilesMatch</code> 규칙을 추가했습니다. 정상 경로는 플러그인을 통해 WAS로 넘어가므로 영향이 없습니다.</li>
-            <li>플러그인 설정을 넓혀 모든 요청을 WAS로 넘기는 방법도 있었지만, 의도하지 않은 경로까지 열릴 수 있어 택하지 않았습니다.</li>
-            <li>개발망 PC에서만 소스가 계속 보여 원인을 찾다가, 브라우저 캐시였다는 걸 확인했습니다. 그 뒤로 웹서버 설정을 바꾸면 강력 새로고침으로 다시 확인합니다.</li>
-          </ul></dd>
+          <dd>IHS 설정에 <code>.jsp</code> 직접 요청을 거부하는 <code>FilesMatch</code> 규칙을 추가했습니다. 정상 경로는 플러그인을 통해 WAS로 넘어가므로 영향이 없습니다.
+          <details class="more"><summary>자세히</summary>
+            <ul>
+              <li>플러그인 설정을 넓혀 모든 요청을 WAS로 넘기는 방법도 있었지만, 의도하지 않은 경로까지 열릴 수 있어 택하지 않았습니다.</li>
+              <li>개발망 PC에서만 소스가 계속 보였던 것은 브라우저 캐시였습니다. 그 뒤로 웹서버 설정을 바꾸면 강력 새로고침으로 다시 확인합니다.</li>
+            </ul>
+          </details></dd>
 
           <dt>남긴 것</dt>
           <dd><ul>
-            <li>"코드에서 안 막히면 요청이 코드까지 오는지부터 본다"는 순서를 얻었습니다. 웹서버 → 플러그인 → WAS로 이어지는 흐름을 먼저 그려 보는 게 가장 빨랐습니다.</li>
-            <li>새 규칙을 넣기 전에 기존 규칙이 무엇을 막고 무엇을 빠뜨렸는지부터 봅니다. 이번에는 이미 있던 차단 규칙과 같은 문법으로 맞춰, 설정을 읽는 사람이 헷갈리지 않게 했습니다.</li>
+            <li>코드에서 안 막히면 요청이 코드까지 오는지부터 봅니다. 웹서버 → 플러그인 → WAS 흐름을 먼저 그려 보는 게 가장 빨랐습니다.</li>
+            <li>새 규칙은 기존 차단 규칙과 같은 문법으로 맞춰, 설정을 읽는 사람이 헷갈리지 않게 했습니다.</li>
           </ul></dd>
         </dl>
 
