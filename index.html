@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 금융 정산·카드사 대외계 운영, SAML SSO 연동, 북메이트 리팩토링.">
+<meta name="description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 복지카드 정산·카드사 대외계 운영, SAML·OIDC SSO 연동, Java 21·Spring Boot 4 전환, 보안 취약점 조치.">
 <title>정세영 개발 포트폴리오</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ar2723.github.io/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://ar2723.github.io/">
 <meta property="og:title" content="정세영 개발 포트폴리오">
-<meta property="og:description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 금융 정산·카드사 대외계 운영, SAML SSO 연동, 북메이트 리팩토링.">
+<meta property="og:description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 복지카드 정산·카드사 대외계 운영, SAML·OIDC SSO 연동, Java 21·Spring Boot 4 전환, 보안 취약점 조치.">
 <meta property="og:image" content="https://ar2723.github.io/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -59,17 +59,26 @@
     <span class="label">Backend Developer · Java / Spring</span>
     <h1>정세영</h1>
     <p class="role">Java/Spring 백엔드 개발자 · 3년차</p>
+    <p>정산·결제·로그인처럼 틀리면 안 되는 레거시 시스템을, 흐름을 확인하고 검증하며 고쳐 왔습니다.</p>
     <dl class="profile">
+      <dt>연락</dt>
+      <dd><a href="mailto:ar2723@naver.com">ar2723@naver.com</a> · <a href="https://github.com/ar2723" target="_blank" rel="noopener">GitHub<span class="sr-only">(새 탭)</span></a></dd>
       <dt>학력</dt>
       <dd>고려대학교(서울) 영어교육과 졸업</dd>
       <dt>경험</dt>
       <dd><ul>
-        <li>복지포인트 카드 차감·정산 시스템 개발 및 운영 (카드사 9곳 연동)</li>
-        <li>에듀테크 LMS 백엔드 개발, Canvas SAML SSO 연동</li>
-        <li>보험 고객관리 시스템 운영 (메트라이프, 재직 중)</li>
+        <li>복지포인트 카드 차감·정산 시스템 개발·운영 (카드사 9곳 전문 연동, KCP PG 전자서명)</li>
+        <li>에듀테크 LMS 백엔드 개발, Canvas SAML SSO 서명 검증 구현</li>
+        <li>보험 고객관리 시스템 유지보수 (메트라이프, 재직 중): Java 21·Spring Boot 4 전환, Ping OIDC SSO 전환, 보안 취약점 조치</li>
       </ul></dd>
       <dt>자격</dt>
       <dd>정보처리기사 · SQLD</dd>
+      <dt>사례</dt>
+      <dd><ul>
+        <li><a href="cases/welfare-holiday.html">임시공휴일 하나로 9개 카드사 환급이 어긋난 장애 대응</a></li>
+        <li><a href="cases/kcp-pg-signature.html">KCP PG 정산 API 전자서명 모듈 구현</a></li>
+        <li><a href="cases/linus-saml-sso.html">Canvas SAML SSO 서명 검증 구현</a></li>
+      </ul></dd>
     </dl>
     <div class="stack" aria-label="주요 기술">
       <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">MyBatis</span><span class="chip">Oracle</span><span class="chip">JSP · jQuery</span><span class="chip">Shell 배치 · cron</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">nginx</span>
