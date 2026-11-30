@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261130b">
+<link rel="stylesheet" href="../styles.css?v=20261130c">
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
@@ -40,24 +40,61 @@
         <dl class="steps">
           <dt>시작점</dt>
           <dd><ul>
-            <li>지원이 끝난 Spring Boot 2.7의 SNAPSHOT 버전을 쓰고 있었고, 문서의 DB 구조와 실제 SQL이 서로 달랐습니다.</li>
-            <li>권한 검사는 메서드마다 세션 값을 직접 보는 방식이라 빈틈이 있었습니다. 관리자는 아이디 문자열로 판단했고, 로그인하지 않아도 남의 모임을 지울 수 있는 주소가 열려 있었습니다.</li>
-            <li>테스트는 기본으로 만들어진 것 하나뿐이었습니다.</li>
-          </ul></dd>
+            <li>지원이 끝난 Spring Boot 2.7 SNAPSHOT, 문서와 다른 실제 DB 구조</li>
+            <li>메서드마다 세션을 직접 보는 권한 검사, 기본 테스트 1개</li>
+          </ul>
+          <details class="more"><summary>자세히</summary>
+            <ul>
+              <li>관리자는 아이디 문자열로 판단했고, 로그인하지 않아도 남의 모임을 지울 수 있는 주소가 열려 있었습니다.</li>
+            </ul>
+          </details></dd>
+
           <dt>단계</dt>
           <dd><ul>
-            <li><strong>Phase 0 · 기준 잡기</strong>: 실제로 쓰는 SQL을 기준으로 DB 구조를 다시 정리해 Flyway로 관리하고, 잘못 바뀌어 있던 SQL을 바로잡았습니다. 코드에 있던 비밀 값은 환경변수로 뺐습니다. 고치기 전에 지금 동작을 그대로 고정하는 테스트를 먼저 만들어, 이후 수정이 기존 기능을 깨지 않는지 확인할 수 있게 했습니다.</li>
-            <li><strong>Phase 1 · 보안</strong>: Spring Security로 로그인과 권한 검사를 한곳에 모았습니다. 데이터를 바꾸는 요청 19개를 GET에서 POST로 바꾸고 CSRF 보호를 적용했고, 업로드 이미지 조회에는 경로 검사를 추가했습니다.</li>
-            <li><strong>Phase 3 · 업그레이드</strong>: Spring Boot 3.5와 Java 21로 올리면서 javax 패키지를 jakarta로 바꾸고, 취약점이 알려진 라이브러리를 교체했습니다. 바뀐 뒤 화면 32개를 직접 열어 확인했습니다.</li>
-            <li><strong>다음 단계</strong>: 서비스 계층 정리(Phase 2)와 Spring Boot 4 업그레이드</li>
-          </ul></dd>
-          <dt>운영</dt>
-          <dd>미니PC(Ubuntu)에 nginx와 HTTPS로 서비스를 띄웠습니다. master에 push 하면 GitHub Actions가 자동으로 배포하고, 배포 뒤에는 주요 화면과 보안 규칙 20개 항목을 확인하는 스모크 테스트로 서비스가 정상인지 봅니다. 운영 중에 다시 한 보안 점검은 <a href="bookmate-security-review.html">운영 서버 보안 재점검</a>에 정리했습니다.</dd>
-          <dt>작업 방식</dt>
+            <li><strong>기준 잡기</strong>: 실제 SQL 기준으로 DB 구조를 Flyway로 관리, 비밀 값은 환경변수로</li>
+            <li><strong>보안</strong>: Spring Security로 권한 검사를 한곳에, 데이터 변경 요청 19개 POST 전환과 CSRF 보호</li>
+            <li><strong>업그레이드</strong>: Spring Boot 3.5·Java 21, javax → jakarta, 취약 라이브러리 교체</li>
+            <li><strong>다음</strong>: 서비스 계층 정리, Spring Boot 4 업그레이드</li>
+          </ul>
+          <details class="more"><summary>자세히</summary>
+            <ul>
+              <li>기준 잡기 단계에서 잘못 바뀌어 있던 SQL을 바로잡았습니다. 고치기 전에 지금 동작을 그대로 고정하는 테스트를 먼저 만들어, 이후 수정이 기존 기능을 깨지 않는지 확인할 수 있게 했습니다.</li>
+              <li>보안 단계에서 업로드 이미지 조회에 경로 검사를 추가했습니다.</li>
+              <li>업그레이드 뒤에는 화면 32개를 직접 열어 확인했습니다.</li>
+              <li>단계마다 무엇을 왜 바꿨는지 저장소의 <code>docs/refactoring</code> 문서로 남겼습니다.</li>
+            </ul>
+          </details></dd>
+
+          <dt>테스트</dt>
           <dd><ul>
-            <li>단계마다 무엇을 왜 바꿨는지 저장소의 <code>docs/refactoring</code> 문서로 남깁니다.</li>
-            <li>AI 코딩 도구(Claude Code)를 쓰되, 검증은 테스트로 합니다. 커밋하면 바뀐 범위의 테스트가, push 하면 배포 확인과 스모크 테스트가 자동으로 돌도록 작업 흐름을 만들었습니다.</li>
-          </ul></dd>
+            <li>테스트 1개에서 테스트 클래스 16개로 늘렸습니다.</li>
+            <li>DB 테스트는 실제 Oracle XE 컨테이너(Testcontainers)에 Flyway 마이그레이션을 적용한 뒤 돌리고, 테스트마다 롤백합니다.</li>
+            <li>보안 문제는 고치기 전에 실패하는 테스트로 먼저 재현하고, 수정 뒤 통과하는 것을 확인합니다.</li>
+          </ul>
+          <details class="more"><summary>자세히</summary>
+            <ul>
+              <li>보안 테스트는 CSRF, 접근 규칙, 로그인, 비밀번호 재확인, 리다이렉트 주소, 업로드 경로, 모임 소유자 검사를 다룹니다.</li>
+              <li>H2 같은 메모리 DB가 아니라 운영과 같은 Oracle로 테스트해서, Oracle 전용 SQL과 시퀀스까지 그대로 검증합니다.</li>
+            </ul>
+          </details></dd>
+
+          <dt>배포</dt>
+          <dd><ul>
+            <li>master에 push 하면 GitHub Actions가 war를 빌드해 서버로 보내고, 이전 버전을 백업(7일 보관)한 뒤 새 버전으로 바꿉니다.</li>
+            <li>배포가 끝나면 주요 화면과 보안 규칙 20개 항목을 확인하는 읽기 전용 스모크 테스트를 돌립니다.</li>
+          </ul>
+          <details class="more"><summary>자세히</summary>
+            <ul>
+              <li>서버는 미니PC(Ubuntu)이고, nginx와 HTTPS 뒤에서 앱이 돕니다.</li>
+              <li>DB 접속 정보는 저장소에 올리지 않고 서버에만 있는 환경변수 파일에서 읽습니다.</li>
+              <li>배포 워크플로가 쓰는 외부 액션은 커밋 해시로 고정했습니다.</li>
+              <li>AI 코딩 도구(Claude Code)를 함께 쓰되 검증은 테스트로 합니다. 커밋하면 바뀐 범위의 테스트가, push 하면 배포 확인과 스모크 테스트가 로컬 훅으로 자동 실행됩니다.</li>
+            </ul>
+          </details></dd>
+
+          <dt>운영</dt>
+          <dd>서버 감시, 백업, 보안 점검은 <a href="minipc-game-server.html">미니PC 서버 운영</a>과 <a href="bookmate-security-review.html">운영 서버 보안 재점검</a>에 정리했습니다.</dd>
+
           <dt>링크</dt>
           <dd>서비스 <a href="https://bookmate.p-e.kr">bookmate.p-e.kr</a> · 코드 <a href="https://github.com/ar2723/Bookmate">github.com/ar2723/Bookmate</a></dd>
         </dl>

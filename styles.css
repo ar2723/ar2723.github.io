@@ -167,6 +167,14 @@ dl.steps li + li { margin-top: 6px; }
 dl.steps dd > ul:not(:first-child) { margin-top: 6px; }
 dl.steps dd > ul:not(:last-child) { margin-bottom: 6px; }
 dl.steps dd > p:not(:first-child) { margin-top: 10px; }
+/* 단계 안의 "자세히" 접기. 핵심만 먼저 보이고 원인·대응은 펼쳐서 본다. */
+details.more { margin-top: 8px; }
+details.more > summary { cursor: pointer; width: fit-content; list-style: none; display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--accent); }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "▸"; font-size: 0.7rem; transition: transform .15s ease; }
+details.more[open] > summary::before { transform: rotate(90deg); }
+details.more > ul { margin: 6px 0 0; padding-left: 1.1em; color: var(--muted); }
+details.more li + li { margin-top: 4px; }
 dl.steps li ul { margin-top: 4px; }
 .numbers { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 14px; background: var(--accent-soft); border-radius: 6px; }
 .numbers div { display: grid; }
