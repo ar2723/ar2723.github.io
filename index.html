@@ -47,7 +47,7 @@
     <details><summary>라이너스</summary>
       <ul><li><a href="cases/linus-saml-sso.html">Canvas SAML SSO</a></li></ul></details>
     <details><summary>메트라이프</summary>
-      <ul><li><a href="cases/metlife-jsp-exposure.html">JSP 소스 노출 차단</a></li><li><a href="cases/metlife-report-access.html">보고서 요청 제한</a></li><li><a href="cases/metlife-java21-boot4.html">Java 21 · Boot 4 전환</a></li><li><a href="cases/metlife-ping-sso.html">Ping OIDC SSO 전환</a></li></ul></details>
+      <ul><li><a href="cases/metlife-jsp-exposure.html">보안 점검 조치</a></li><li><a href="cases/metlife-java21-boot4.html">Java 21 · Boot 4 전환</a></li><li><a href="cases/metlife-ping-sso.html">Ping OIDC SSO 전환</a></li></ul></details>
     <details><summary>개인 프로젝트 · 서버</summary>
       <ul><li><a href="cases/bookmate-refactoring.html">북메이트 리팩토링</a></li><li><a href="cases/bookmate-security-review.html">운영 서버 보안 재점검</a></li><li><a href="cases/minipc-game-server.html">미니PC 게임 서버 운영</a></li></ul></details>
   </div>
@@ -184,15 +184,9 @@
         <div class="group-head"><h3>메트라이프생명 · 보험 고객관리</h3><span>2026.04 –</span></div>
         <div class="cards">
           <a class="card" href="cases/metlife-jsp-exposure.html">
-            <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 08</span></div>
-            <strong>JSP 소스가 그대로 보이던 원인을 웹서버 설정에서 찾아 막은 일</strong>
-            <p>애플리케이션 필터로 안 막히던 JSP 소스 노출을, 요청 흐름을 따라가 웹서버 설정에서 원인을 찾아 막았습니다.</p>
-            <span class="go">자세히 보기 →</span>
-          </a>
-          <a class="card" href="cases/metlife-report-access.html">
-            <div class="card-meta"><span class="tag">보안 조치</span><span>2026.08 – 09</span></div>
-            <strong>소스를 고칠 수 없는 보고서 솔루션 요청을 웹서버에서 제한해 본 과정</strong>
-            <p>Referer, 요청 메서드, 쿠키, 리버스 프록시 순으로 시도하며 웹서버에서 막을 수 있는 범위를 정리했습니다.</p>
+            <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 09</span></div>
+            <strong>보안 점검 지적 두 건을 웹서버 설정에서 풀어 본 일</strong>
+            <p>JSP 소스 노출은 요청 흐름을 따라가 웹서버 설정에서 막았고, 소스를 고칠 수 없는 보고서 요청은 웹서버로 막을 수 있는 범위를 확인해 정리했습니다.</p>
             <span class="go">자세히 보기 →</span>
           </a>
           <a class="card" href="cases/metlife-java21-boot4.html">

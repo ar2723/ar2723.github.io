@@ -80,7 +80,7 @@
 
           <dt>배포</dt>
           <dd><ul>
-            <li>master에 push 하면 GitHub Actions가 war를 빌드해 서버로 보내고, 이전 버전을 백업(7일 보관)한 뒤 새 버전으로 바꿉니다.</li>
+            <li>master에 push 하면 GitHub Actions가 전체 테스트 60개를 돌리고, 모두 통과해야 war를 서버로 보내 이전 버전을 백업(7일 보관)한 뒤 새 버전으로 바꿉니다.</li>
             <li>배포가 끝나면 주요 화면과 보안 규칙 20개 항목을 확인하는 읽기 전용 스모크 테스트를 돌립니다.</li>
           </ul>
           <details class="more"><summary>자세히</summary>
