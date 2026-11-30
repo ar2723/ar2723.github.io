@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261130a">
+<link rel="stylesheet" href="../styles.css?v=20261130b">
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
@@ -49,7 +49,15 @@
           <dt>결과</dt>
           <dd>서명 모듈을 완성해 정산대사 API 연동을 마쳤고, 이후 연동 배치 작업을 모니터링했습니다.</dd>
           <dt>남긴 것</dt>
-          <dd>같은 문제를 다시 겪지 않도록 서명 모듈과 개념을 블로그에 정리했습니다.<br><a href="https://velog.io/@ar2723/Java-SHA256withRSA-%EC%84%9C%EB%AA%85%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9D%B8%EC%BD%94%EB%94%A9-%EC%B2%98%EB%A6%AC" target="_blank" rel="noopener">Velog: SHA256withRSA 서명데이터 인코딩 처리<span class="sr-only"> (새 탭)</span></a></dd>
+          <dd>같은 문제를 다시 겪지 않도록 서명 모듈과 개념을 블로그에 정리했습니다.<br><a href="https://velog.io/@ar2723/Java-SHA256withRSA-%EC%84%9C%EB%AA%85%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9D%B8%EC%BD%94%EB%94%A9-%EC%B2%98%EB%A6%AC" target="_blank" rel="noopener">Velog: SHA256withRSA 서명데이터 인코딩 처리<span class="sr-only"> (새 탭)</span></a>
+            <p>당시 GPT와 함께 만든 코드를 지금 다시 보며, 다시 짠다면 바꿀 점을 정리했습니다.</p>
+            <ul>
+              <li>개인키는 서명할 때마다 읽지 않고, 서버가 뜰 때 한 번만 읽어 둡니다. 키 비밀번호가 틀리면 첫 요청이 아니라 서버 시작 때 바로 알 수 있습니다.</li>
+              <li>개인키 객체로 바꾸는 세 단계(<code>getEncoded</code> → <code>PKCS8EncodedKeySpec</code> → <code>KeyFactory</code>)를 Bouncy Castle의 <code>JcaPEMKeyConverter</code> 한 줄로 줄입니다.</li>
+              <li>서명할 문자열을 바이트로 바꿀 때 문자셋을 직접 지정합니다. 기본 문자셋을 따르면 로컬(Windows)과 운영(Linux)에서 서명 값이 달라질 수 있습니다.</li>
+              <li>예외를 감쌀 때 원래 예외를 함께 넘겨, 비밀번호 오류인지 알고리즘 문제인지 로그로 구분할 수 있게 합니다.</li>
+              <li>만든 서명을 공개키로 검증하는 단위 테스트를 두어, KCP를 호출하지 않고도 서명이 맞는지 확인합니다.</li>
+            </ul></dd>
         </dl>
         <figure class="xml">
 <pre class="code wrap"><code><span class="ln c">// 서명을 만드는 순서 (상세 코드는 블로그 글 참고)</span><span class="ln">1. PEMParser 로 암호화된 개인키(PKCS#8) 읽기</span><span class="ln">2. 받은 비밀번호로 개인키 복호화        → PrivateKeyInfo</span><span class="ln">3. DER 바이트로 바꿔 RSA PrivateKey 생성 → KeyFactory.getInstance("RSA")</span><span class="ln">4. Signature.getInstance("SHA256withRSA") 를 개인키로 초기화</span><span class="ln">5. 서명 대상 데이터를 넣고 서명 생성</span><span class="ln">6. 서명 결과를 Base64 문자열로 인코딩해 요청 파라미터로 전달</span></code></pre>
