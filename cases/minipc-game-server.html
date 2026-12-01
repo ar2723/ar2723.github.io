@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>미니PC 물리 서버로 게임 서버 운영하기 · 정세영</title>
+<title>미니PC 개인 서버 운영하기 · 정세영</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ar2723.github.io/cases/minipc-game-server.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="정세영 개발 포트폴리오">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://ar2723.github.io/cases/minipc-game-server.html">
-<meta property="og:title" content="미니PC 물리 서버로 게임 서버 운영하기 · 정세영">
-<meta property="og:description" content="친구 2~3명과 쓰는 게임 서버를 직접 운영하며 보안 조치, 성능 관리, 접속 관리, 일일 리포트를 갖췄습니다.">
+<meta property="og:title" content="미니PC 개인 서버 운영하기 · 정세영">
+<meta property="og:description" content="집에 둔 미니PC 한 대로 북메이트와 취미용 게임 서버를 직접 운영하며 보안, 감시, 백업, 접속 관리를 갖췄습니다.">
 <meta property="og:image" content="https://ar2723.github.io/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="정세영 · Java/Spring 백엔드 개발자 · 3년차">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="미니PC 물리 서버로 게임 서버 운영하기: 보안 조치, 성능 관리, 접속 관리, 운영 리포트">
+<meta name="description" content="미니PC 개인 서버 운영하기: 북메이트 운영과 취미용 게임 서버, 보안 조치, 감시, 백업, 접속 관리">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
@@ -34,9 +34,9 @@
         <span>동시 접속 2~3명</span>
       </div>
       <div class="case-body">
-        <h1>미니PC 물리 서버로 게임 서버 운영하기</h1>
+        <h1>미니PC 개인 서버 운영하기</h1>
         <p class="key">대기 전력 약 2.9W · 30분마다 백업</p>
-        <p class="lead">집에 둔 미니PC 한 대에 북메이트 웹 서비스와 Java 기반 마인크래프트 서버(8GB 힙)를 함께 올려, 친구 2~3명과 24시간 쓰고 있습니다. 클라우드 없이 물리 서버를 직접 운영하면서 보안, 감시, 백업, 접속 관리를 하나씩 갖춰 나갔습니다.</p>
+        <p class="lead">집에 둔 미니PC 한 대에서 북메이트 웹 서비스를 운영하고, 취미로 친구 2~3명과 쓰는 Java 기반 마인크래프트 서버(8GB 힙)도 함께 올려 24시간 가동하고 있습니다. 클라우드 없이 물리 서버를 직접 운영하면서 보안, 감시, 백업, 접속 관리를 하나씩 갖춰 나갔습니다.</p>
         <dl class="steps">
           <dt>보안</dt>
           <dd><ul>
@@ -46,7 +46,7 @@
           </ul>
           <details class="more"><summary>자세히</summary>
             <ul>
-              <li>모든 요청이 Spring으로 넘어가 nginx 오류 로그에 404가 남지 않아서, 기본 규칙 대신 접근 로그에서 스캐너 경로를 10분에 3번 요청하면 하루 동안 차단하게 했습니다.</li>
+              <li>모든 요청이 Spring으로 넘어가 nginx 오류 로그에 404가 남지 않아서, 기본 규칙 대신 접근 로그에서 스캐너 경로를 찾아 차단하게 했습니다. 이후 천천히 오는 스캐너와 다시 오는 IP까지 막도록 보강했습니다(<a href="bookmate-security-review.html">보안 재점검</a> 참고).</li>
               <li>배포용 SSH 키는 쓸 수 있는 명령을 제한(<code>restrict</code>)했고, 배포 워크플로의 외부 액션은 <code>@master</code> 대신 커밋 해시로 고정했습니다.</li>
               <li>업로드 이미지 조회에서 <code>../</code> 같은 파일 이름으로 다른 파일을 읽을 여지를 막는 공통 검사를 만들고 테스트를 붙였습니다.</li>
               <li>서버에 남아 있던, 어디에도 등록되지 않은 옛 개인키를 확인하고 지웠습니다.</li>
