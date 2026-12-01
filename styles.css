@@ -87,7 +87,6 @@ main:focus { outline: none; }
 
 .mono { font-family: var(--font-mono); font-size: 0.82rem; }
 /* 모노 글꼴은 코드·숫자에만 쓴다. 날짜·태그·링크 같은 작은 글씨는 본문 글꼴로, 대문자·자간 없이. */
-.label { font-size: 0.85rem; color: var(--muted); }
 .todo {
   display: inline-block; font-size: 0.75rem;
   color: var(--todo); background: var(--todo-soft); border-radius: 4px; padding: 1px 6px; margin-left: 4px;
