@@ -86,9 +86,10 @@ main:focus { outline: none; }
 }
 
 .mono { font-family: var(--font-mono); font-size: 0.82rem; }
-.label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+/* 모노 글꼴은 코드·숫자에만 쓴다. 날짜·태그·링크 같은 작은 글씨는 본문 글꼴로, 대문자·자간 없이. */
+.label { font-size: 0.85rem; color: var(--muted); }
 .todo {
-  display: inline-block; font-family: var(--font-mono); font-size: 0.72rem;
+  display: inline-block; font-size: 0.75rem;
   color: var(--todo); background: var(--todo-soft); border-radius: 4px; padding: 1px 6px; margin-left: 4px;
   vertical-align: 2px; white-space: nowrap;
 }
@@ -103,7 +104,7 @@ dl.profile dd { margin: 0; min-width: 0; }
 dl.profile ul { margin: 0; padding-left: 1.1em; }
 dl.profile li + li { margin-top: 4px; }
 .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-family: var(--font-mono); font-size: 0.78rem; border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; color: var(--fg); background: var(--surface); }
+.chip { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; color: var(--fg); background: var(--surface); }
 
 /* ── 구역 공통 ─────────────────────────── */
 section { display: grid; gap: 20px; min-width: 0; }
@@ -112,7 +113,7 @@ section { display: grid; gap: 20px; min-width: 0; }
 .timeline { display: grid; border-top: 1px solid var(--line); }
 .tl-row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
 .tl-row > * { min-width: 0; }
-.tl-when { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
+.tl-when { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
 .tl-what strong { font-weight: 600; }
 .tl-what p { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
 .tl-row.now .tl-when { color: var(--accent); }
@@ -122,7 +123,7 @@ section { display: grid; gap: 20px; min-width: 0; }
 .group { display: grid; gap: 12px; }
 .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .group-head h3 { font-size: 1.05rem; }
-.group-head span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.group-head span { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
 a.card {
   display: grid; gap: 8px; align-content: start; min-height: 44px;
@@ -134,11 +135,11 @@ a.card {
 a.card:active { transform: scale(0.99); border-color: var(--accent); }
 @media (hover: hover) { a.card:hover { border-color: var(--accent); } }
 a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .card-meta .tag { color: var(--accent); }
 .card strong { font-size: 1rem; font-weight: 600; line-height: 1.45; text-wrap: balance; }
 .card p { font-size: 0.9rem; color: var(--muted); }
-.card .go { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+.card .go { font-size: 0.85rem; color: var(--accent); }
 
 /* ── 사례 본문(상세 페이지) ────────────── */
 .case {
@@ -149,7 +150,7 @@ a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .case > * { min-width: 0; }
 .case-meta {
   display: flex; flex-wrap: wrap; gap: 4px 14px;
-  font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums;
 }
 .case-meta .tag { color: var(--accent); }
 .case-body { display: grid; gap: 18px; min-width: 0; }
@@ -211,14 +212,14 @@ dl.steps li ul { margin-top: 4px; }
 /* 돌아가기 링크: 손가락으로 누르기 쉽게 터치 영역을 넉넉히 */
 .back {
   justify-self: start; display: inline-flex; align-items: center; min-height: 44px;
-  padding: 8px 2px; font-family: var(--font-mono); font-size: 0.85rem; text-decoration: none;
+  padding: 8px 2px; font-size: 0.9rem; text-decoration: none;
 }
 .back:hover { text-decoration: underline; }
 .case-page .wrap { gap: 16px; }
 
 /* 숨겨 둔 운영 원칙 섹션 */
 ol.rules { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; max-width: 68ch; }
-ol.rules li::marker { font-family: var(--font-mono); color: var(--accent); }
+ol.rules li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
 ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
 
 /* ── 휴대폰 ─────────────────────────────── */
@@ -247,7 +248,7 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
 /* ── 아주 좁은 화면(320px대) ─────────────── */
 @media (max-width: 360px) {
   body { font-size: 15px; }
-  .chip { font-size: 0.74rem; }
+  .chip { font-size: 0.78rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
