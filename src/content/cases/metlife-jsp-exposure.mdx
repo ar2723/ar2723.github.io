@@ -18,7 +18,6 @@ import code1 from './code/metlife-jsp-exposure-1.conf?raw';
 <Lead>보안 점검에서 받은 지적 두 건을 웹서버(IHS) 설정 쪽에서 풀었습니다. JSP 소스 노출은 원인을 찾아 막았고, 소스를 고칠 수 없는 보고서 솔루션의 요청 제한은 리버스 프록시를 검증계에 적용하며 웹서버로 막을 수 있는 범위를 정리했습니다.</Lead>
 
 <Steps>
-
 <Step title="JSP 노출">
 앱 경로를 빼고 요청하면 JSP 소스 코드가 텍스트로 내려왔습니다. Spring 필터와 `web.xml`로 막으려 했지만 효과가 없어, 요청이 애플리케이션까지 오지 않는 것일 수 있다고 보고 방향을 바꿨습니다.
 
@@ -37,6 +36,18 @@ import code1 from './code/metlife-jsp-exposure-1.conf?raw';
 </More>
 </Step>
 
+</Steps>
+
+<figure class="xml">
+<CodeSteps code={`// 요청이 처리되는 흐름
+1. 브라우저 요청 → IHS(웹서버)가 먼저 받음
+2. plugin-cfg.xml 경로 규칙(/앱경로/*)에 맞으면 → WebSphere가 JSP를 실행해 화면 응답
+3. 규칙에 맞지 않으면 → IHS가 DocumentRoot(war 폴더)에서 파일을 직접 읽어 응답
+4. IHS는 JSP를 실행하지 못하므로 → 소스 코드가 텍스트로 그대로 내려감`} />
+<figcaption>JSP 건에서 애플리케이션 필터가 효과가 없던 이유입니다. 문제 요청은 WAS까지 오지 않고 웹서버에서 끝나고 있었습니다.</figcaption>
+</figure>
+
+<Steps>
 <Step title="조치">
 IHS 설정에 `.jsp` 직접 요청을 거부하는 규칙을 추가했습니다. 정상 경로는 플러그인을 통해 WAS로 넘어가므로 영향이 없습니다.
 
@@ -68,6 +79,14 @@ IHS 설정에 `.jsp` 직접 요청을 거부하는 규칙을 추가했습니다.
 </More>
 </Step>
 
+</Steps>
+
+<figure class="xml">
+<Code label="IHS 설정 예시" code={code1} />
+<figcaption>IHS 설정 예시입니다. 기존 설정이 구버전 문법(`Order`/`Deny`)이라 같은 방식으로 맞췄습니다. 서버 주소, 경로, IP는 가렸습니다.</figcaption>
+</figure>
+
+<Steps>
 <Step title="남긴 것">
 - 코드에서 안 막히면 요청이 코드까지 오는지부터 봅니다. 웹서버 → 플러그인 → WAS 흐름을 먼저 그려 보는 게 가장 빨랐습니다.
 - Referer·HTTP 메서드·쿠키처럼 클라이언트가 보내는 값은 조작될 수 있어 접근 제어의 근거로 삼기 어렵습니다.
@@ -75,17 +94,3 @@ IHS 설정에 `.jsp` 직접 요청을 거부하는 규칙을 추가했습니다.
 </Step>
 
 </Steps>
-
-<figure class="xml">
-<CodeSteps code={`// 요청이 처리되는 흐름
-1. 브라우저 요청 → IHS(웹서버)가 먼저 받음
-2. plugin-cfg.xml 경로 규칙(/앱경로/*)에 맞으면 → WebSphere가 JSP를 실행해 화면 응답
-3. 규칙에 맞지 않으면 → IHS가 DocumentRoot(war 폴더)에서 파일을 직접 읽어 응답
-4. IHS는 JSP를 실행하지 못하므로 → 소스 코드가 텍스트로 그대로 내려감`} />
-<figcaption>JSP 건에서 애플리케이션 필터가 효과가 없던 이유입니다. 문제 요청은 WAS까지 오지 않고 웹서버에서 끝나고 있었습니다.</figcaption>
-</figure>
-
-<figure class="xml">
-<Code label="IHS 설정 예시" code={code1} />
-<figcaption>IHS 설정 예시입니다. 기존 설정이 구버전 문법(`Order`/`Deny`)이라 같은 방식으로 맞췄습니다. 서버 주소, 경로, IP는 가렸습니다.</figcaption>
-</figure>
