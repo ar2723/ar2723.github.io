@@ -1,10 +1,12 @@
 ---
 // 사이드바의 사례 목록(1100px 이상에서 보임)
 import { topics } from '../../data/sections';
-import { casesByGroup } from '../../data/cases';
+import { casesByGroup, featuredCases } from '../../data/cases';
 const { byGroup } = await casesByGroup();
+const hasFeatured = (await featuredCases()).length > 0;
 ---
 <div class="side-cases">
+  {hasFeatured && <a class="side-featured" href="#t-featured">대표 사례</a>}
   {topics.map(t => t.sidebar === 'open' ? (
     <Fragment>
       <p class="side-cat">{t.title}</p>
