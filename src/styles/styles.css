@@ -54,6 +54,11 @@ html { -webkit-text-size-adjust: 100%; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-fade-in { from { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+/* 터치 기기(휴대폰·태블릿)에서는 끈다. 긴 페이지 아래에서 넘어가면 숨어 있던 주소창이 새 페이지에서 다시 나타나
+   화면 높이가 달라지는데, 전환 효과가 높이가 다른 두 화면을 겹쳐 보여 주는 탓에 위쪽 내용이 흔들려 보였다. */
+@media (pointer: coarse) {
+  @view-transition { navigation: none; }
+}
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

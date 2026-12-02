@@ -36,6 +36,7 @@
 - **`<script>`는 `is:inline`으로 쓴다**: 없으면 Astro가 스크립트를 묶어 바꾼다. 404의 `<style>`도 `is:inline`.
 - **CSS는 압축하지 않는다**(`cssMinify: false`): 압축하면 미디어 쿼리가 `width>=…` 문법으로 바뀌어 옛 Safari에서 깨질 수 있다. 캐시는 파일 이름 해시로 처리되므로 `?v=`는 필요 없다.
 - **꼬리표(`tag`)는 정해진 7가지 중 하나**: 장애 대응·연동·보안·전환·개발·운영·전향(스키마 `z.enum`이 막는다). 새 성격이 필요하면 목록을 먼저 고친다.
+- **페이지 전환 효과는 데스크톱에서만**: 터치 기기(`pointer: coarse`)에서는 `@view-transition`을 끈다(주소창이 다시 나타나며 위쪽이 흔들려 보임).
 - 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다. 문단 마지막 줄에 한 단어만 남지 않게 `text-wrap: pretty`도 걸려 있다.
 - **화면 확인**: `npm run dev`(고치면 바로 반영) 또는 `npm run build` 후 `npx astro preview`로 띄우고 Chrome에서 iframe 폭(390/820px)을 바꿔 본다. 창 크기 조절은 최대화 상태라 안 먹을 수 있다. 처음이면 `npm install`(Node 22.23.4 이상).
 
