@@ -23,6 +23,7 @@
 ## 수정 규칙
 
 - **사례를 추가·삭제하거나 제목을 바꾸면 세 곳을 함께 고친다**: `cases/<slug>.html`, `index.html`의 카드(해당 분류 `div.topic#t-...` 안, 실무는 회사별 `div.group#g-...` 안), 사이드바 `div.side-cases`의 링크(실무는 `p.side-cat` 아래 회사 이름 `p.side-co`와 `ul`로 펼쳐 두고, 나머지 분류는 분류 이름이 `summary`인 `details`).
+- **실무는 최신순**: 회사 순서(경력 타임라인과 같게)와 회사 안 사례 순서 모두 최신이 위. 본문 카드와 사이드바 순서를 같게 둔다. 기간만 있고 월이 없는 사례는 사용자에게 월을 확인한다.
 - **사례 페이지 `<head>`에는 Open Graph 메타를 둔다**: `og:title`은 `<title>`과 같게, `og:description`은 `index.html` 카드의 요약 문장과 같게, `og:url`·`canonical`은 `https://ar2723.github.io/cases/<slug>.html`. 제목·요약을 바꾸면 여기도 같이 고친다. 미리보기 이미지는 모든 페이지 공통 `images/og.png`(원본 `images/og-card.html`을 1200×630으로 캡처)이고 `twitter:card`는 `summary_large_image`.
 - **`styles.css`를 고치면 모든 HTML의 `styles.css?v=` 값을 올린다**(브라우저 캐시 때문에 안 바뀌어 보임).
 - 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다. 긴 코드는 `.code` 블록(가로 스크롤)에 넣는다.
