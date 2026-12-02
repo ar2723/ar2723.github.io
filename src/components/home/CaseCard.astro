@@ -1,12 +1,14 @@
 ---
+// 사례 카드. 카드 전체가 링크다(테두리 강조로 누를 수 있음을 보여 줌).
+// 화면 낭독기는 제목을 링크 이름으로, 꼬리표·기간·요약을 설명으로 읽는다.
 import type { Case } from '../../data/cases';
 interface Props { entry: Case }
 const { entry } = Astro.props;
 const { tag, period, title, summary } = entry.data;
+const id = `card-${entry.id}`;
 ---
-<a class="card" id={`card-${entry.id}`} href={`cases/${entry.id}.html`}>
-  <div class="card-meta"><span class="tag">{tag}</span><span>{period}</span></div>
-  <strong>{title}</strong>
-  <p>{summary}</p>
-  <span class="go">자세히 보기 →</span>
+<a class="card" id={id} href={`cases/${entry.id}.html`} aria-labelledby={`${id}-t`} aria-describedby={`${id}-m ${id}-s`}>
+  <div class="card-meta" id={`${id}-m`}><span class="tag">{tag}</span><span>{period}</span></div>
+  <strong id={`${id}-t`}>{title}</strong>
+  <p id={`${id}-s`}>{summary}</p>
 </a>

@@ -10,7 +10,8 @@ const cases = defineCollection({
     title: z.string(),            // 페이지 제목(h1, <title>)
     summary: z.string(),          // 카드 요약 = og:description
     description: z.string(),      // 검색용 meta description
-    tag: z.string(),              // 분류 꼬리표(예: 장애 대응)
+    // 꼬리표는 정해진 목록에서만 고른다(카드를 훑어볼 때 같은 성격끼리 같은 이름으로 보이게)
+    tag: z.enum(["장애 대응", "연동", "보안", "전환", "개발", "운영", "전향"]),
     period: z.string(),           // 화면에 보이는 기간(예: 2024.12 – 2025.01)
     meta: z.array(z.string()).default([]), // 기간 뒤에 붙는 짧은 정보
     key: z.string().optional(),   // 제목 아래 숫자 요약 한 줄

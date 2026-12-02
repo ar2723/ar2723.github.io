@@ -1,12 +1,16 @@
 ---
-// 본문 "발자취": 분류마다 구분선, 실무는 회사별 소제목
+// 본문 "발자취": 분류 바로가기(사이드바가 없는 좁은 화면용), 대표 사례, 분류마다 구분선, 실무는 회사별 소제목
 import { topics } from '../../data/sections';
 import { casesByGroup } from '../../data/cases';
 import CaseCard from './CaseCard.astro';
 import GroupBlock from './GroupBlock.astro';
 import Featured from './Featured.astro';
 const { byGroup } = await casesByGroup();
+const count = (t: (typeof topics)[number]) => t.groups.reduce((n, g) => n + byGroup(t, g.id).length, 0);
 ---
+<nav class="topic-jump" aria-label="발자취 분류 바로가기">
+  {topics.map(t => <a href={`#${t.id}`}>{t.title}<span>{count(t)}</span></a>)}
+</nav>
 <div class="topics">
   <Featured />
   {topics.map(t => (
