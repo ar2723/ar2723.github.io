@@ -1,0 +1,6 @@
+---
+// 한 사례에 여러 건을 묶을 때 건마다 붙이는 소제목. </Steps>로 단계 목록을 닫고 넣은 뒤 <Steps>로 다시 연다.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<h2 class="case-part">{title}</h2>

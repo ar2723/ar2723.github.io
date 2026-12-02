@@ -212,6 +212,8 @@ a.feat:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; bo
 .case-body h1 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.5rem); font-weight: 700; letter-spacing: normal; }
 /* 리드는 사례 전체 요약이라 본문보다 한 단계 크게, 같은 진한 색으로 */
 .case-body > p.lead { font-size: 1.06rem; line-height: 1.7; color: var(--fg); }
+/* 한 사례에 여러 건을 묶을 때 건마다 붙이는 소제목(Part). 구분선 위로 띄워 새 이야기가 시작됨을 보인다 */
+.case-body > h2.case-part { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 1.12rem; font-weight: 700; }
 /* 사례를 숫자로 요약한 한 줄. 박스 없이 제목 바로 아래에 둔다. */
 .case-body > p.key { margin-top: -8px; font-size: 0.9rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
 dl.steps { display: grid; grid-template-columns: 5.2em 1fr; gap: 12px 18px; margin: 0; }

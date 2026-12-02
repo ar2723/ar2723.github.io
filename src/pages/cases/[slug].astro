@@ -11,6 +11,7 @@ import Shot from '../../components/case/Shot.astro';
 import Flows from '../../components/case/Flows.astro';
 import Code from '../../components/case/Code.astro';
 import CodeSteps from '../../components/case/CodeSteps.astro';
+import Part from '../../components/case/Part.astro';
 
 // 메인 발자취와 같은 순서로 이전·다음 사례를 잇는다
 export async function getStaticPaths() {
@@ -28,5 +29,5 @@ const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 <CaseLayout slug={entry.id} {...entry.data} prev={prev} next={next}>
-  <Content components={{ Lead, Steps, Step, More, NewTab, Shot, Flows, Code, CodeSteps }} />
+  <Content components={{ Lead, Steps, Step, More, NewTab, Shot, Flows, Code, CodeSteps, Part }} />
 </CaseLayout>

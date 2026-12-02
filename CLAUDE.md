@@ -16,7 +16,7 @@
 | `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `featured`(대표 사례), `draft` |
 | `src/content/cases/_template.mdx` | 새 사례 템플릿(쓰는 법 주석 포함). `_`로 시작하면 사이트에 안 올라간다 |
 | `src/content/cases/code/` | 사례에 넣는 실제 코드(`.xml`·`.java`·`.conf`). MDX에서 `?raw`로 불러온다 |
-| `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps` |
+| `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps`, `Part`(한 사례에 여러 건을 묶을 때 건별 소제목) |
 | `src/data/sections.ts` | 발자취 분류(실무 → 개인 프로젝트 → AI 활용 → 개발자 전향)와 회사 묶음(소제목·기간·사이드바 이름) |
 | `src/pages/index.astro` | 머리말(약력), 경력 타임라인, 발자취·사이드바(`components/home/`이 데이터로 생성) |
 | `src/pages/404.astro` | GitHub Pages가 없는 주소마다 보여 주는 페이지. 경로는 `/`로 시작하는 절대 경로 |
