@@ -7,13 +7,14 @@
 - **public 저장소이고 `main` push가 곧 공개다.** push 전에 사용자에게 확인하고, push하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드·배포하므로, push 전에 `npm run build`가 성공하는지 보고, push 후 `gh run list -R ar2723/ar2723.github.io --limit 1`로 배포 성공을 본다.
 - **가림 기준**: 회사명은 공개해도 된다. 고객사 코드, 회원번호·CI 같은 개인 식별값, 사람 실명·닉네임, 회사 내부 주소(Canvas·레드마인 등), 사용자 ID·이메일, 서버 IP·포트·계정 이름은 넣지 않는다. 아직 고치지 않은 보안 취약점은 절대 쓰지 않는다.
 - **재직 중인 회사(메트라이프)**: 사내 코드·고객 데이터·내부 시스템 이름은 다루지 않는다. 사용자가 직접 요약한 업무 설명만 쓴다.
+- **AI 관여는 사실대로 표시한다**: `ai: "lead"`(AI가 구현, 사용자는 요구사항·방향·검증: 개인 프로젝트·AI 활용), `ai: "assist"`(사용자가 작업, AI는 조사·검토 보조: 메트라이프·KCP·라이너스(ChatGPT)), 없음(위엔 장애·건강검진, 밀당). 카드·대표 사례·사례 페이지에 표시와 설명 한 줄이 자동으로 붙는다. lead 사례 본문에 "직접 만들었다"처럼 사용자가 구현한 것으로 읽히는 표현을 쓰지 않는다.
 - **문구**: 쉬운 말로 쓴다. 장애 사례는 원인 → 대응 → 남긴 것 순서, 수치 박스는 최소화. 남 탓으로 읽히지 않게 "그래서 무엇을 바꿨는지"를 함께 쓴다.
 
 ## 구조
 
 | 위치 | 내용 |
 |---|---|
-| `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `featured`(대표 사례), `draft` |
+| `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `featured`(대표 사례), `ai`·`aiTool`(AI 관여 표시), `draft` |
 | `src/content/cases/_template.mdx` | 새 사례 템플릿(쓰는 법 주석 포함). `_`로 시작하면 사이트에 안 올라간다 |
 | `src/content/cases/code/` | 사례에 넣는 실제 코드(`.xml`·`.java`·`.conf`). MDX에서 `?raw`로 불러온다 |
 | `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps`, `Part`(한 사례에 여러 건을 묶을 때 건별 소제목) |
