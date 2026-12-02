@@ -1,37 +1,41 @@
 # CLAUDE.md
 
-정세영의 개발 포트폴리오 정적 사이트(https://ar2723.github.io). 빌드 없이 HTML·CSS만 쓴다. 공통 지침은 전역 `~/.claude/CLAUDE.md`, 개인 맥락(경력, 진행 중인 일)은 이 프로젝트의 메모리에 있다.
+정세영의 개발 포트폴리오(https://ar2723.github.io). Astro로 빌드하는 정적 사이트이고, 사례는 MDX로 쓴다. 공통 지침은 전역 `~/.claude/CLAUDE.md`, 개인 맥락(경력, 진행 중인 일)은 이 프로젝트의 메모리에 있다.
 
 ## 지켜야 할 것
 
-- **public 저장소이고 `main` push가 곧 공개다.** push 전에 사용자에게 확인하고, push 후 `gh run list -R ar2723/ar2723.github.io --limit 1`로 Pages 배포 성공을 본다.
+- **public 저장소이고 `main` push가 곧 공개다.** push 전에 사용자에게 확인하고, push하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드·배포하므로, push 전에 `npm run build`가 성공하는지 보고, push 후 `gh run list -R ar2723/ar2723.github.io --limit 1`로 배포 성공을 본다.
 - **가림 기준**: 회사명은 공개해도 된다. 고객사 코드, 회원번호·CI 같은 개인 식별값, 사람 실명·닉네임, 회사 내부 주소(Canvas·레드마인 등), 사용자 ID·이메일, 서버 IP·포트·계정 이름은 넣지 않는다. 아직 고치지 않은 보안 취약점은 절대 쓰지 않는다.
 - **재직 중인 회사(메트라이프)**: 사내 코드·고객 데이터·내부 시스템 이름은 다루지 않는다. 사용자가 직접 요약한 업무 설명만 쓴다.
 - **문구**: 쉬운 말로 쓴다. 장애 사례는 원인 → 대응 → 남긴 것 순서, 수치 박스는 최소화. 남 탓으로 읽히지 않게 "그래서 무엇을 바꿨는지"를 함께 쓴다.
 
 ## 구조
 
-| 파일 | 내용 |
+| 위치 | 내용 |
 |---|---|
-| `index.html` | 머리말(약력), 경력 타임라인, "발자취"(분류 `div.topic#t-...`를 구분선으로 나눔: 실무(회사별 `div.group#g-...`) → 개인 프로젝트 → AI 활용 → 개발자 전향(`#g-mildang`)), 목차(1100px 이상은 왼쪽 고정 사이드바, 좁으면 상단 메뉴) |
-| `cases/<slug>.html` | 사례 상세. `article.case` 안에 `case-meta`, `h1`(페이지 제목), `p.key`(본문에 있는 숫자로 쓴 요약 한 줄, 숫자가 없으면 생략), `p.lead`, `dl.steps`(dt/dd) |
-| `404.html` | GitHub Pages가 없는 주소마다 보여 주는 페이지. 경로는 `/`로 시작하는 절대 경로로 쓰고, `styles.css?v=`도 같이 올린다 |
-| `favicon.svg` | 파비콘(강조색 `#1d5c8c` 바탕에 "정"). 모든 HTML이 `/favicon.svg`로 연결 |
-| `styles.css` | 공통 스타일. 휴대폰(~600px)·태블릿(~1024px)·데스크톱 대응, 다크 모드 |
-| `images/` | 흐름도·화면 캡처 |
+| `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `draft` |
+| `src/content/cases/_template.mdx` | 새 사례 템플릿(쓰는 법 주석 포함). `_`로 시작하면 사이트에 안 올라간다 |
+| `src/content/cases/code/` | 사례에 넣는 실제 코드(`.xml`·`.java`·`.conf`). MDX에서 `?raw`로 불러온다 |
+| `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps` |
+| `src/data/sections.ts` | 발자취 분류(실무 → 개인 프로젝트 → AI 활용 → 개발자 전향)와 회사 묶음(소제목·기간·사이드바 이름) |
+| `src/pages/index.astro` | 머리말(약력), 경력 타임라인, 발자취·사이드바(`components/home/`이 데이터로 생성) |
+| `src/pages/404.astro` | GitHub Pages가 없는 주소마다 보여 주는 페이지. 경로는 `/`로 시작하는 절대 경로 |
+| `src/layouts/CaseLayout.astro`, `src/components/BaseHead.astro` | 사례 페이지 틀, 모든 페이지 공통 `<head>`(메타·OG·폰트·미리 불러오기 스크립트·CSS) |
+| `src/styles/styles.css` | 공통 스타일. 휴대폰(~600px)·태블릿(~1024px)·데스크톱, 다크 모드, 페이지 전환(`@view-transition`), 인쇄 |
+| `public/` | 그대로 복사되는 파일: `favicon.svg`(강조색 `#1d5c8c` 바탕에 "정"), `images/`(흐름도·화면 캡처, `og.png`) |
 
 ## 수정 규칙
 
-- **사례를 추가·삭제하거나 제목을 바꾸면 세 곳을 함께 고친다**: `cases/<slug>.html`, `index.html`의 카드(해당 분류 `div.topic#t-...` 안, 실무는 회사별 `div.group#g-...` 안), 사이드바 `div.side-cases`의 링크(실무는 `p.side-cat` 아래 회사 이름 `p.side-co`와 `ul`로 펼쳐 두고, 나머지 분류는 분류 이름이 `summary`인 `details`).
-- **실무는 최신순**: 회사 순서(경력 타임라인과 같게)와 회사 안 사례 순서 모두 최신이 위. 본문 카드와 사이드바 순서를 같게 둔다. 기간만 있고 월이 없는 사례는 사용자에게 월을 확인한다.
-- **사례 페이지 `<head>`에는 Open Graph 메타를 둔다**: `og:title`은 `<title>`과 같게, `og:description`은 `index.html` 카드의 요약 문장과 같게, `og:url`·`canonical`은 `https://ar2723.github.io/cases/<slug>.html`. 제목·요약을 바꾸면 여기도 같이 고친다. 미리보기 이미지는 모든 페이지 공통 `images/og.png`(원본 `images/og-card.html`을 1200×630으로 캡처)이고 `twitter:card`는 `summary_large_image`.
-- **새 HTML 페이지 `</head>` 바로 앞에는 미리 불러오기 스크립트를 넣는다**: 기존 페이지의 `<script type="speculationrules">` 블록(주석 포함)을 그대로 복사한다. 페이지 전환 효과는 `styles.css`의 `@view-transition`이 맡으므로 페이지마다 따로 넣을 것은 없다.
-- **`styles.css`를 고치면 모든 HTML의 `styles.css?v=` 값을 올린다**(브라우저 캐시 때문에 안 바뀌어 보임).
-- 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다. 긴 코드는 `.code` 블록(가로 스크롤)에 넣는다.
-- **코드 블록 두 종류**: 실제 코드(XML 등)는 `<pre class="code" tabindex="0" role="region" aria-label="… 예시, 가로로 스크롤">`(키보드로 밀어 보기). 번호 매긴 단계 설명은 `<pre class="code wrap">`에 줄마다 `<span class="ln">`(좁은 화면에서 줄을 접고 번호 폭만큼 들여 씀).
-- **간결하게 쓰기**: 단계(`dd`)마다 처음 보이는 내용은 핵심 2~3줄로 두고, 원인·대응 같은 세부는 그 아래 `<details class="more"><summary>자세히</summary><ul>…</ul></details>`에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다.
-- **새 탭 링크**: `target="_blank"` 링크에는 `<span class="sr-only">(새 탭)</span>`을 붙이고, 캡션의 "누르면 크게 보기"는 `<span class="hint">`로 감싼다(인쇄 시 숨김).
-- 화면 확인: `jwebserver`(JDK 포함)로 로컬에 띄우고 Chrome에서 iframe 폭(390/820px)을 바꿔 본다. 창 크기 조절은 최대화 상태라 안 먹을 수 있다.
+- **사례 추가·수정은 MDX 파일 하나만 고친다**: 새 사례는 `_template.mdx`를 복사한다. 카드·사이드바·OG 메타·정렬은 frontmatter에서 자동으로 만들어진다. 쓰는 중에는 `draft: true`로 두면 사이트에 안 올라간다.
+- **본문 쓰는 법**: `<Step title="…">`를 한 줄로 쓰면 문장 그대로, 줄을 바꿔 `- `로 쓰면 목록이 된다. 단계마다 처음 보이는 내용은 핵심 2~3줄로 두고, 세부는 `<More>` 안에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다. 따옴표·`~`·주소는 그대로 나온다(smartypants·gfm 꺼 둠).
+- **코드**: 실제 코드(XML 등)는 `code/` 폴더 파일로 두고 `<Code label="… 예시" code={…} />`(가로 스크롤, `[[가릴 부분]]`은 가림 표시, 주석은 흐리게). MDX 안에 직접 쓰면 줄 앞 공백이 2칸씩 사라진다. 번호 매긴 단계 설명은 `<CodeSteps code={`…`} />`(줄마다 한 단계, `//` 줄은 흐리게).
+- **링크·그림**: 새 탭 링크는 `<NewTab href>`, 그림은 `<Shot src alt width height>`(캡션 뒤 "(누르면 크게 보기)" 자동). 화면 낭독기용 안내와 인쇄 시 숨김이 컴포넌트에 들어 있다.
+- **실무는 최신순**: `sortDate`(YYYY-MM)로 회사 안 사례가 자동 정렬된다. 회사 순서는 `sections.ts`에 최신 회사부터 적는다(경력 타임라인과 같게). 기간만 있고 월이 없는 사례는 사용자에게 월을 확인한다. 나머지 분류는 오래된 것부터.
+- **Open Graph**: `og:title` = `<title>`, `og:description` = `summary`, `og:url`·`canonical` = `https://ar2723.github.io/cases/<slug>.html`(자동). 미리보기 이미지는 모든 페이지 공통 `images/og.png`(원본 `public/images/og-card.html`을 1200×630으로 캡처).
+- **`<script>`는 `is:inline`으로 쓴다**: 없으면 Astro가 스크립트를 묶어 바꾼다. 404의 `<style>`도 `is:inline`.
+- **CSS는 압축하지 않는다**(`cssMinify: false`): 압축하면 미디어 쿼리가 `width>=…` 문법으로 바뀌어 옛 Safari에서 깨질 수 있다. 캐시는 파일 이름 해시로 처리되므로 `?v=`는 필요 없다.
+- 한국어 줄바꿈은 `word-break: keep-all`이 전역에 걸려 있다.
+- **화면 확인**: `npm run dev`(고치면 바로 반영) 또는 `npm run build` 후 `npx astro preview`로 띄우고 Chrome에서 iframe 폭(390/820px)을 바꿔 본다. 창 크기 조절은 최대화 상태라 안 먹을 수 있다. 처음이면 `npm install`(Node 22.23.4 이상).
 
 ## 원본 자료 위치
 
@@ -42,6 +46,6 @@
 
 ## 보류 중인 것
 
-- 숨겨 둔 "운영 원칙" 섹션(`index.html`의 `section[hidden]`): 사용자가 보류 결정.
-- 메트라이프 개발·유지보수 건, 보안 취약점 조치: 사용자가 먼저 리스트로 정리한 뒤 사례로 추가한다. `cases/metlife-jsp-exposure.html`은 보안 점검 지적 두 건(JSP 소스 노출, 보고서 요청 제한)을 합친 사례다(2026-11-30, 옛 `metlife-report-access.html`은 삭제). 보고서 건은 검증계에만 적용되고 운영계는 인프라 팀·솔루션 업체로 넘어가 더 결과를 받기 어려워, 작업 경험으로만 남긴다. 운영계에서 뚫린 경로는 쓰지 않는다. `metlife-java21-boot4.html`(마이데이터 API Java 21·Boot 4 전환, 개발계·연계 테스트 남음)과 `metlife-ping-sso.html`(VOC Ping OIDC SSO 전환, 2026-12-09 LDAP 병행 운영 반영 → 12월 말 운영 검증 후 완전 전환 예정)은 진행 중인 작업이라 초안이다. 원본은 Google Drive의 Claude 대화 정리 md 파일이고, 사용자가 이후 세션에서 내용을 채우고 고친다. 미확인 보안 점검 항목(state·id_token 검증, 세션 고정 등)은 쓰지 않았다.
-- 북메이트 서버 보안 재점검(2026-11-30)은 `cases/bookmate-security-review.html`에 있고, `minipc-game-server.html` 보안 조치 목록에서 링크한다. 남은 보안 작업은 고친 뒤에만 추가한다(목록은 이 저장소가 아니라 북메이트 프로젝트 메모리에 있다).
+- 숨겨 둔 "운영 원칙" 섹션(`src/pages/index.astro`의 `section[hidden]`): 사용자가 보류 결정.
+- 메트라이프 개발·유지보수 건, 보안 취약점 조치: 사용자가 먼저 리스트로 정리한 뒤 사례로 추가한다. `metlife-jsp-exposure`은 보안 점검 지적 두 건(JSP 소스 노출, 보고서 요청 제한)을 합친 사례다(2026-11-30, 옛 `metlife-report-access.html`은 삭제). 보고서 건은 검증계에만 적용되고 운영계는 인프라 팀·솔루션 업체로 넘어가 더 결과를 받기 어려워, 작업 경험으로만 남긴다. 운영계에서 뚫린 경로는 쓰지 않는다. `metlife-java21-boot4`(마이데이터 API Java 21·Boot 4 전환, 개발계·연계 테스트 남음)과 `metlife-ping-sso`(VOC Ping OIDC SSO 전환, 2026-12-09 LDAP 병행 운영 반영 → 12월 말 운영 검증 후 완전 전환 예정)은 진행 중인 작업이라 초안이다. 원본은 Google Drive의 Claude 대화 정리 md 파일이고, 사용자가 이후 세션에서 내용을 채우고 고친다. 미확인 보안 점검 항목(state·id_token 검증, 세션 고정 등)은 쓰지 않았다.
+- 북메이트 서버 보안 재점검(2026-11-30)은 `bookmate-security-review`에 있고, `minipc-game-server` 보안 조치 목록에서 링크한다. 남은 보안 작업은 고친 뒤에만 추가한다(목록은 이 저장소가 아니라 북메이트 프로젝트 메모리에 있다).
