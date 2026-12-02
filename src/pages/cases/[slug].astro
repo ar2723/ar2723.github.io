@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Lead from '../../components/case/Lead.astro';
+import Steps from '../../components/case/Steps.astro';
+import Step from '../../components/case/Step.astro';
+import More from '../../components/case/More.astro';
+import NewTab from '../../components/case/NewTab.astro';
+import Shot from '../../components/case/Shot.astro';
+import Flows from '../../components/case/Flows.astro';
+import Code from '../../components/case/Code.astro';
+import CodeSteps from '../../components/case/CodeSteps.astro';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases', c => !c.data.draft);
+  return cases.map(c => ({ params: { slug: c.id }, props: { entry: c } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<CaseLayout slug={entry.id} {...entry.data}>
+  <Content components={{ Lead, Steps, Step, More, NewTab, Shot, Flows, Code, CodeSteps }} />
+</CaseLayout>

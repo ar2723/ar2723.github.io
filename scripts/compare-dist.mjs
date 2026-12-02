@@ -11,7 +11,16 @@ const walk = d => readdirSync(d).flatMap(n => {
   const p = join(d, n);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const norm = s => s.replace(/^<!doctype html>/i, '<!doctype html>').replace(/\r\n/g, '\n').replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+// 화면이 같은 차이는 맞춰서 비교한다: doctype 대소문자, &quot;와 ", <br/>와 <br>,
+// MDX가 단계(dd) 안 문장을 <p>로 감싼 것(뒤에 목록·자세히가 올 때. p는 margin 0이라 화면 같음)
+const norm = s => s.replace(/^<!doctype html>/i, '<!doctype html>').replace(/\r\n/g, '\n')
+  .replace(/&quot;/g, '"').replace(/<br\s*\/>/g, '<br>')
+  .replace(/\s+/g, ' ').replace(/> </g, '><')
+  .replace(/<dd><p>((?:(?!<\/p>).)*)<\/p>(?=<details|<ul)/g, '<dd>$1 ')
+  .replace(/> </g, '><')
+  .trim();
+// <pre> 안은 공백도 화면에 보이므로 그대로 비교한다
+const pres = s => [...s.replace(/\r\n/g, '\n').matchAll(/<pre[\s\S]*?<\/pre>/g)].map(m => m[0]);
 const textExt = ['.html', '.css', '.svg'];
 
 let bad = 0;
@@ -30,6 +39,9 @@ for (const f of walk(dist)) {
     if (!before.equals(after)) { console.log(`DIFF(binary) ${rel}`); bad++; }
     continue;
   }
+  const pa = pres(before.toString()), pb = pres(after.toString());
+  pa.forEach((p, k) => { if (p !== pb[k]) { console.log(`DIFF(pre #${k + 1}) ${rel}\n  ${ref}: ${JSON.stringify(p).slice(0, 400)}\n  dist: ${JSON.stringify(pb[k] ?? '').slice(0, 400)}`); bad++; } });
+  if (pa.length !== pb.length) { console.log(`DIFF(pre count) ${rel}`); bad++; }
   const a = norm(before.toString()), b = norm(after.toString());
   if (a === b) continue;
   bad++;

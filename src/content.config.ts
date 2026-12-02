@@ -1,0 +1,21 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// 사례 하나 = src/content/cases/<slug>.mdx. 파일 이름이 주소가 된다(/cases/<slug>.html).
+// _ 로 시작하는 파일(_template.mdx)은 사이트에 올라가지 않는다.
+const cases = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.mdx', base: './src/content/cases' }),
+  schema: z.object({
+    title: z.string(),            // 페이지 제목(h1, <title>)
+    summary: z.string(),          // 카드 요약 = og:description
+    description: z.string(),      // 검색용 meta description
+    tag: z.string(),              // 분류 꼬리표(예: 장애 대응)
+    period: z.string(),           // 화면에 보이는 기간(예: 2024.12 – 2025.01)
+    meta: z.array(z.string()).default([]), // 기간 뒤에 붙는 짧은 정보
+    key: z.string().optional(),   // 제목 아래 숫자 요약 한 줄
+    draft: z.boolean().default(false), // true면 사이트에 올리지 않는다
+  }),
+});
+
+export const collections = { cases };

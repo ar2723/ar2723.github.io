@@ -1,0 +1,6 @@
+---
+// 접어 두는 세부 내용. 기본 제목은 "자세히".
+interface Props { summary?: string }
+const { summary = '자세히' } = Astro.props;
+---
+<details class="more"><summary>{summary}</summary><slot /></details>

@@ -1,0 +1,43 @@
+---
+title: "미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성"
+summary: "아직 구현되지 않았던 서명 검증을 붙여, 인증서로 서명을 확인해야 로그인되는 SSO로 완성했습니다."
+description: "미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성"
+tag: "연동"
+period: "2025.07 – 09"
+meta:
+  - "SAML 2.0"
+  - "Canvas LMS"
+---
+
+import code1 from './code/linus-saml-sso-1.xml?raw';
+import code2 from './code/linus-saml-sso-2.xml?raw';
+
+<Lead>서명 검증이 빠져 있던 Canvas SAML SSO 연동을 이어받아 완성하고, 같은 방식을 Panopto에도 적용했습니다. 회사가 새 LMS 포털을 만들면서 Canvas와 로그인을 연동해야 했는데, 이어받은 연동 코드에는 Canvas로 보내는 인증 응답의 서명 검증이 아직 구현되지 않은 상태였습니다.</Lead>
+
+<Steps>
+
+<Step title="정리">먼저 인증 흐름을 정리했습니다. 포털은 사용자를 인증하는 쪽(IdP), Canvas는 그 결과를 믿고 로그인시키는 쪽(SP)으로 역할을 정했습니다. SAML 표준과 Canvas 설정을 GPT와 함께 하나씩 대조하며 요청부터 로그인까지 순서를 확인했습니다.</Step>
+
+<Step title="구현">
+- Canvas가 받아들이는 인증 응답 XML 양식을 확정해 템플릿으로 만들었습니다.
+- OpenSSL로 인증서와 개인키를 발급하고, 응답 XML에 전자서명을 넣었습니다.
+- Canvas에 인증서를 등록해, 서명이 검증된 응답만 로그인되도록 했습니다.
+</Step>
+
+<Step title="결과">서명 검증까지 갖춘 SSO 연동을 완성했습니다. 같은 방식을 영상 플랫폼 Panopto에도 적용했고, 설정 방법과 인증 흐름을 Confluence 문서로 남겨 개발자들과 리뷰했습니다.</Step>
+
+</Steps>
+
+<Shot src="sso-flow.png" alt="SSO 인증 구조도: FE에서 BE로 redirect 요청, BE가 Canvas에 SAML 로그인 요청, Canvas가 BE로 인증 요청, BE가 서명한 응답과 RelayState URL을 Canvas로 전달" width={865} height={622}>직접 작성한 SSO 인증 구조도. ① 포털 화면에서 과제 링크를 누르면 포털 서버로 요청 ② 서버가 Canvas에 SSO 로그인 요청 ③ Canvas가 포털 서버로 인증 요청 ④ 서버가 서명한 인증 응답과 이동할 페이지 주소를 Canvas로 전달</Shot>
+
+<Shot src="canvas-saml-settings.png" alt="Canvas 관리자 인증 설정 화면: IdP Entity ID, Log On URL, Log Out URL, 인증서 지문, Login Attribute 항목. 회사 Canvas 주소, 포털 서버 주소, 인증서 지문은 가림" width={997} height={604}>Canvas 관리자 화면의 SAML 설정. 포털 서버 주소(IdP)와 로그인·로그아웃 주소, 인증서 지문을 등록해 Canvas가 서명을 검증하게 했습니다. 회사 Canvas 주소, 포털 서버 주소, 인증서 지문은 가렸습니다.</Shot>
+
+<figure class="xml">
+<Code label="③ SAML 인증 요청 XML 예시" code={code1} />
+<figcaption>Canvas가 포털 서버로 보내는 인증 요청입니다. 서버는 이 요청을 검증하고 디코딩해서 필요한 값을 꺼냅니다.</figcaption>
+</figure>
+
+<figure class="xml">
+<Code label="④ SAML 인증 응답 XML 예시" code={code2} />
+<figcaption>포털 서버가 템플릿으로 만들고 전자서명해서 Canvas로 돌려주는 인증 응답입니다. Canvas는 등록된 인증서로 서명을 확인한 뒤 NameID의 사용자로 로그인시킵니다. 회사 Canvas 주소, 포털 서버 주소, 과제 경로, 사용자 ID는 가렸습니다.</figcaption>
+</figure>

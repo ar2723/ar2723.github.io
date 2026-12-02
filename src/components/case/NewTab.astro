@@ -1,0 +1,6 @@
+---
+// 새 탭으로 여는 링크. 화면 낭독기용 "(새 탭)" 안내를 자동으로 붙인다.
+interface Props { href: string }
+const { href } = Astro.props;
+---
+<a href={href} target="_blank" rel="noopener"><slot /><span class="sr-only"> (새 탭)</span></a>

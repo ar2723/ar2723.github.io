@@ -1,0 +1,13 @@
+<!-- ③ Canvas → 포털 서버: 인증 요청 (SAML Request) -->
+<samlp:AuthnRequest xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
+    xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion"
+    AssertionConsumerServiceURL="https://[[회사 Canvas 주소]]/login/saml"
+    Destination="[[포털 서버 로그인 주소]]"
+    ID="_17fd58ae-2812-47cd-968d-4674dbded9be"
+    IssueInstant="2025-08-12T04:09:46Z"
+    ProtocolBinding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+    Version="2.0">
+  <saml:Issuer>http://[[회사 Canvas 주소]]/saml2</saml:Issuer>
+  <samlp:NameIDPolicy AllowCreate="true"
+      Format="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"/>
+</samlp:AuthnRequest>

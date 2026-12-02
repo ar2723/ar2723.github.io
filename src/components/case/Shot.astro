@@ -1,0 +1,11 @@
+---
+// 누르면 원본이 새 탭으로 열리는 그림. src는 public/images/ 안의 파일 이름.
+// bare: 흐름도 묶음(<Flows>) 안에서 쓸 때. hint={false}: "(누르면 크게 보기)"를 직접 쓸 때.
+interface Props { src: string; alt: string; width: number; height: number; bare?: boolean; hint?: boolean }
+const { src, alt, width, height, bare = false, hint = true } = Astro.props;
+const path = `../images/${src}`;
+---
+<figure class={bare ? undefined : 'shot'}>
+  <a href={path} target="_blank" rel="noopener"><img src={path} alt={alt} loading="lazy" width={width} height={height}><span class="sr-only">(새 탭에서 크게 보기)</span></a>
+  <figcaption><slot />{hint && <Fragment> <span class="hint">(누르면 크게 보기)</span></Fragment>}</figcaption>
+</figure>
