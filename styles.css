@@ -43,6 +43,18 @@ html { -webkit-text-size-adjust: 100%; }
 @media (min-width: 601px) { :root { --gutter: 28px; --section-gap: 52px; --card-pad: 26px; } }
 @media (min-width: 1025px) { :root { --gutter: 32px; --section-gap: 56px; --card-pad: 30px; } }
 
+/* 페이지를 옮겨 갈 때 하얗게 깜빡이지 않고 부드럽게 넘어간다(View Transitions, 지원 브라우저만).
+   지원하지 않는 브라우저는 평소처럼 넘어간다. "움직임 줄이기" 설정이면 위치 이동 없이 흐려졌다 나타나기만 한다. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 140ms ease-in both vt-out; }
+::view-transition-new(root) { animation: 200ms ease-out both vt-fade-in; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) { animation: 220ms ease-out both vt-in; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
