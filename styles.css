@@ -114,6 +114,8 @@ section { display: grid; gap: 20px; min-width: 0; }
 .tl-row > * { min-width: 0; }
 .tl-when { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
 .tl-what strong { font-weight: 600; }
+/* 회사 업종: 회사 이름 바로 옆 작은 꼬리표. 직무(· 뒤 글)와 구분된다 */
+.tl-biz { display: inline-block; margin: 0 2px 0 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.8rem; color: var(--muted); line-height: 1.6; vertical-align: 1px; white-space: nowrap; }
 .tl-what p { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
 .tl-row.now .tl-when { color: var(--accent); }
 

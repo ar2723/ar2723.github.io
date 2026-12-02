@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261202d">
+<link rel="stylesheet" href="styles.css?v=20261202e">
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -35,6 +35,10 @@
   </ul>
   <div class="side-cases">
     <p class="side-cat">실무</p>
+    <p class="side-co">메트라이프</p>
+    <ul><li><a href="cases/metlife-jsp-exposure.html">보안 취약점 조치</a></li><li><a href="cases/metlife-java21-boot4.html">Java 21 · Boot 4 전환</a></li><li><a href="cases/metlife-ping-sso.html">Ping OIDC SSO 전환</a></li></ul>
+    <p class="side-co">라이너스</p>
+    <ul><li><a href="cases/linus-saml-sso.html">Canvas SAML SSO</a></li></ul>
     <p class="side-co">위엔 · 이제너두</p>
     <ul>
       <li><a href="cases/health-settlement.html">건강검진 정산 배치</a></li>
@@ -43,10 +47,6 @@
       <li><a href="cases/welfare-batch-order.html">배치 순서 이중 환급</a></li>
       <li><a href="cases/kcp-pg-signature.html">KCP PG 전자서명</a></li>
     </ul>
-    <p class="side-co">라이너스</p>
-    <ul><li><a href="cases/linus-saml-sso.html">Canvas SAML SSO</a></li></ul>
-    <p class="side-co">메트라이프</p>
-    <ul><li><a href="cases/metlife-jsp-exposure.html">보안 점검 조치</a></li><li><a href="cases/metlife-java21-boot4.html">Java 21 · Boot 4 전환</a></li><li><a href="cases/metlife-ping-sso.html">Ping OIDC SSO 전환</a></li></ul>
     <details><summary>개인 프로젝트</summary>
       <ul><li><a href="cases/bookmate-refactoring.html">북메이트 리팩토링</a></li><li><a href="cases/bookmate-security-review.html">운영 서버 보안 재점검</a></li><li><a href="cases/minipc-game-server.html">미니PC 개인 서버 운영</a></li></ul></details>
     <details><summary>AI 활용</summary>
@@ -92,18 +92,18 @@
     <div class="timeline">
       <div class="tl-row now">
         <div class="tl-when">2026.04 – 2027.04</div>
-        <div class="tl-what"><strong>메트라이프생명</strong> · IT 계약직
+        <div class="tl-what"><strong>메트라이프생명</strong><span class="tl-biz">보험 · 금융</span> · IT 계약직
           <p>보험 고객 관리 파트. 개인정보 처리, 고객 발송 안내장 관리, 고객 민원 처리 시스템(VOC) 유지보수 (Java/Spring, JSP)</p></div>
       </div>
       <div class="tl-row">
         <div class="tl-when">2025.07 – 2025.09</div>
-        <div class="tl-what"><strong>라이너스</strong> · 백엔드 개발
+        <div class="tl-what"><strong>라이너스</strong><span class="tl-biz">에듀테크 · LMS 솔루션</span> · 백엔드 개발
           <p>학습 포털과 Canvas LMS·Panopto 간 SAML SSO 연동 개발, Spring AI 챗봇 레퍼런스 작성, NestJS API 개발 지원</p></div>
       </div>
       <div class="tl-row">
         <div class="tl-when">2023.11 – 2025.07</div>
-        <div class="tl-what"><strong>위엔</strong> · 이제너두 복지 플랫폼 개발·운영
-          <p>건강검진 운영비 정산 배치, 복지카드 대외계(카드사 9곳 전문 송수신), KCP PG 연동, 백오피스 유지보수</p></div>
+        <div class="tl-what"><strong>위엔</strong><span class="tl-biz">SI</span> · 개발·운영
+          <p>고객사 이제너두(복지 대행 서비스)의 복지 플랫폼 담당. 건강검진 운영비 정산 배치, 복지카드 대외계(카드사 9곳 전문 송수신), KCP PG 연동, 백오피스 유지보수</p></div>
       </div>
       <div class="tl-row">
         <div class="tl-when">2023.04 – 2023.09</div>
@@ -125,6 +125,42 @@
       <div class="topic" id="t-work">
         <div class="topic-head"><h3>실무</h3></div>
         <div class="groups">
+
+          <div class="group" id="g-metlife">
+            <div class="group-head"><h4>메트라이프생명 · 보험 고객관리</h4><span>2026.04 –</span></div>
+            <div class="cards">
+              <a class="card" href="cases/metlife-jsp-exposure.html">
+                <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 09</span></div>
+                <strong>보안 점검 지적 두 건을 웹서버 설정에서 풀어 본 일</strong>
+                <p>JSP 소스 노출은 요청 흐름을 따라가 웹서버 설정에서 막았고, 소스를 고칠 수 없는 보고서 요청은 웹서버로 막을 수 있는 범위를 확인해 정리했습니다.</p>
+                <span class="go">자세히 보기 →</span>
+              </a>
+              <a class="card" href="cases/metlife-java21-boot4.html">
+                <div class="card-meta"><span class="tag">마이그레이션</span><span>2026.10 –</span></div>
+                <strong>Java 1.8·Spring Boot 2.2 API를 Java 21·Boot 4로 올리며 만난 문제들</strong>
+                <p>먼저 끝난 채널 레포를 참고해 시스템 API 레포의 의존성을 고치고, 전체 API 목록을 정리해 로컬 테스트까지 마쳤습니다.</p>
+                <span class="go">자세히 보기 →</span>
+              </a>
+              <a class="card" href="cases/metlife-ping-sso.html">
+                <div class="card-meta"><span class="tag">연동</span><span>2026.11 –</span></div>
+                <strong>Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환</strong>
+                <p>다른 시스템에서 들어오는 기존 경로는 그대로 둔 채, 로그인을 Ping의 Authorization Code 방식 SSO로 바꿨습니다.</p>
+                <span class="go">자세히 보기 →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="group" id="g-linus">
+            <div class="group-head"><h4>라이너스 · 에듀테크 LMS</h4><span>2025.07 – 2025.09</span></div>
+            <div class="cards">
+              <a class="card" href="cases/linus-saml-sso.html">
+                <div class="card-meta"><span class="tag">연동</span><span>2025.07 – 09</span></div>
+                <strong>미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성</strong>
+                <p>아직 구현되지 않았던 서명 검증을 붙여, 인증서로 서명을 확인해야 로그인되는 SSO로 완성했습니다.</p>
+                <span class="go">자세히 보기 →</span>
+              </a>
+            </div>
+          </div>
 
           <div class="group" id="g-ween">
             <div class="group-head"><h4>위엔 · 이제너두 복지 플랫폼</h4><span>2023.11 – 2025.07</span></div>
@@ -157,42 +193,6 @@
                 <div class="card-meta"><span class="tag">연동</span><span>2025</span></div>
                 <strong>KCP PG 정산 API 연동: 암호화된 개인키로 전자서명 만들기</strong>
                 <p>처음 접한 개인키·전자서명 개념을 정리해 SHA256withRSA 서명 모듈을 만들고 정산 API 연동을 마쳤습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="group" id="g-linus">
-            <div class="group-head"><h4>라이너스 · 에듀테크 LMS</h4><span>2025.07 – 2025.09</span></div>
-            <div class="cards">
-              <a class="card" href="cases/linus-saml-sso.html">
-                <div class="card-meta"><span class="tag">연동</span><span>2025.07 – 09</span></div>
-                <strong>미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성</strong>
-                <p>아직 구현되지 않았던 서명 검증을 붙여, 인증서로 서명을 확인해야 로그인되는 SSO로 완성했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="group" id="g-metlife">
-            <div class="group-head"><h4>메트라이프생명 · 보험 고객관리</h4><span>2026.04 –</span></div>
-            <div class="cards">
-              <a class="card" href="cases/metlife-jsp-exposure.html">
-                <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 09</span></div>
-                <strong>보안 점검 지적 두 건을 웹서버 설정에서 풀어 본 일</strong>
-                <p>JSP 소스 노출은 요청 흐름을 따라가 웹서버 설정에서 막았고, 소스를 고칠 수 없는 보고서 요청은 웹서버로 막을 수 있는 범위를 확인해 정리했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/metlife-java21-boot4.html">
-                <div class="card-meta"><span class="tag">마이그레이션</span><span>2026.10 –</span></div>
-                <strong>Java 1.8·Spring Boot 2.2 API를 Java 21·Boot 4로 올리며 만난 문제들</strong>
-                <p>먼저 끝난 채널 레포를 참고해 시스템 API 레포의 의존성을 고치고, 전체 API 목록을 정리해 로컬 테스트까지 마쳤습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/metlife-ping-sso.html">
-                <div class="card-meta"><span class="tag">연동</span><span>2026.11 –</span></div>
-                <strong>Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환</strong>
-                <p>다른 시스템에서 들어오는 기존 경로는 그대로 둔 채, 로그인을 Ping의 Authorization Code 방식 SSO로 바꿨습니다.</p>
                 <span class="go">자세히 보기 →</span>
               </a>
             </div>
