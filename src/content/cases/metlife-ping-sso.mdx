@@ -30,15 +30,7 @@ aiTool: "Claude"
 
 </Steps>
 
-<figure class="xml">
-<CodeSteps code={`// 바꾼 로그인 흐름 (OIDC Authorization Code)
-1. 첫 화면 또는 기존 SSO 진입 경로 → SSO 로그인 컨트롤러
-2. state·nonce를 만들고 Ping 인증 화면으로 리다이렉트
-3. 사용자가 Ping에서 로그인 → 인증 코드와 state를 들고 콜백으로 돌아옴
-4. 서버가 시크릿으로 Ping에 토큰 교환 → id_token에서 사용자 ID 확인
-5. 기존 로그인 처리로 세션 생성 → 목적 화면 또는 메인으로 이동`} />
-<figcaption>브라우저에는 인증 코드만 오가고, 시크릿과 토큰 교환은 서버에서만 일어나는 구조입니다.</figcaption>
-</figure>
+<Shot src="ping-sso-flow.svg" alt="Ping SSO 로그인 흐름도: ① 브라우저가 VOC 기본 경로 접근 ② VOC 서버가 state·nonce를 만들어 Ping 로그인으로 리다이렉트 ③ 사용자가 Ping에서 로그인 ④ Ping이 인증 코드와 state를 붙여 콜백 주소로 리다이렉트 ⑤ VOC 서버가 코드와 시크릿으로 Ping에 토큰을 요청하고 id_token을 받음 ⑥ 사용자 ID로 기존 로그인 처리를 해 세션을 만들고 목적 화면으로 이동" width={880} height={660}>바꾼 로그인 흐름(OIDC Authorization Code). 브라우저에는 인증 코드만 오가고, 시크릿과 토큰 교환(⑤)은 서버와 Ping 사이에서만 일어납니다.</Shot>
 
 <Steps>
 <Step title="기존 경로">
