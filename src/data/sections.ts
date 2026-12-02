@@ -26,7 +26,7 @@ export const topics: Topic[] = [
       { id: 'ween', heading: '위엔 · 이제너두 복지 플랫폼', period: '2023.11 – 2025.07', side: '위엔 · 이제너두' },
     ],
   },
-  { id: 't-personal', title: '개인 프로젝트', period: '2026 –', order: 'asc', sidebar: 'fold', groups: [{ id: 'personal' }] },
+  { id: 't-personal', title: '개인 프로젝트', period: '2026.03 –', order: 'asc', sidebar: 'fold', groups: [{ id: 'personal' }] },
   { id: 't-ai', title: 'AI 활용', period: '2026.12 –', order: 'asc', sidebar: 'fold', groups: [{ id: 'ai' }] },
   {
     id: 't-start', title: '개발자 전향', order: 'asc', sidebar: 'fold',
