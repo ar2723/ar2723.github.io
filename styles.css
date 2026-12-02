@@ -292,7 +292,8 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
   .side-top a { min-height: 32px; font-size: 0.95rem; }
   .side-top a[aria-current="true"] { box-shadow: inset 2px 0 0 var(--accent); padding-left: 10px; }
   .side-cases { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .side-cases summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 0.86rem; font-weight: 600; color: var(--fg); }
+  .side-cases summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  .side-cases details { margin-top: 2px; }
   .side-cases summary::-webkit-details-marker { display: none; }
   .side-cases summary::before { content: "▸"; font-size: 0.7rem; color: var(--muted); transition: transform .15s ease; }
   .side-cases details[open] > summary::before { transform: rotate(90deg); }
@@ -301,6 +302,8 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
   .side-cases details a { display: block; padding: 3px 0; font-size: 0.82rem; line-height: 1.45; }
   .side-cat { margin: 8px 0 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
   .side-cat:first-child { margin-top: 0; }
+  /* 실무는 회사별 링크를 펼쳐 두고, 나머지 분류는 접었다 편다(분류 이름이 summary) */
+  .side-co { margin: 4px 0 0; font-size: 0.84rem; font-weight: 600; color: var(--fg); }
   .side-cases > ul { display: grid; gap: 2px; margin: 0 0 4px 5px; padding-left: 12px; border-left: 1px solid var(--line); }
   .side-cases > ul a { display: block; padding: 3px 0; font-size: 0.82rem; line-height: 1.45; }
   [id] { scroll-margin-top: 24px; }
