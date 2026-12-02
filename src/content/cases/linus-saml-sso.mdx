@@ -24,7 +24,7 @@ import code2 from './code/linus-saml-sso-2.xml?raw';
 
 </Steps>
 
-<Shot src="sso-flow.png" alt="SSO 인증 구조도: FE에서 BE로 redirect 요청, BE가 Canvas에 SAML 로그인 요청, Canvas가 BE로 인증 요청, BE가 서명한 응답과 RelayState URL을 Canvas로 전달" width={865} height={622}>직접 작성한 SSO 인증 구조도. ① 포털 화면에서 과제 링크를 누르면 포털 서버로 요청 ② 서버가 Canvas에 SSO 로그인 요청 ③ Canvas가 포털 서버로 인증 요청 ④ 서버가 서명한 인증 응답과 이동할 페이지 주소를 Canvas로 전달</Shot>
+<Shot src="saml-sso-flow.svg" alt="SAML SSO 흐름도: ① 포털에서 과제 링크 클릭 ② 포털 서버가 Canvas SSO 로그인으로 리다이렉트 ③ Canvas가 인증 요청(SAMLRequest)을 붙여 포털로 리다이렉트, 포털 서버가 요청을 디코딩하고 응답 XML을 만들어 개인키로 서명 ④ 서명한 인증 응답과 RelayState를 Canvas로 전달, Canvas가 등록된 인증서로 서명을 검증하고 과제 화면으로 이동" width={880} height={660}>SSO 인증 흐름(SAML 2.0). 포털이 응답을 만들어 서명하고(IdP), Canvas는 등록된 인증서로 그 서명을 확인한 뒤 로그인시킵니다(SP).</Shot>
 
 <Steps>
 <Step title="구현">
