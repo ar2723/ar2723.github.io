@@ -22,7 +22,7 @@ export const topics: Topic[] = [
     id: 't-work', title: '실무', order: 'desc', sidebar: 'open',
     groups: [
       { id: 'metlife', heading: '메트라이프생명 · 보험 고객관리', period: '2026.04 –', side: '메트라이프' },
-      { id: 'linus', heading: '라이너스 · 에듀테크 LMS', period: '2025.07 – 2025.09', side: '라이너스' },
+      { id: 'linus', heading: '라이너스 · LMS 학습 포털', period: '2025.07 – 2025.09', side: '라이너스' },
       { id: 'ween', heading: '위엔 · 이제너두 복지 플랫폼', period: '2023.11 – 2025.07', side: '위엔 · 이제너두' },
     ],
   },
@@ -30,6 +30,6 @@ export const topics: Topic[] = [
   { id: 't-ai', title: 'AI 활용', period: '2026.12 –', order: 'asc', sidebar: 'fold', groups: [{ id: 'ai' }] },
   {
     id: 't-start', title: '개발자 전향', order: 'asc', sidebar: 'fold',
-    groups: [{ id: 'mildang', heading: '밀당PT · 영어 교육', period: '2022.02 – 2023.02' }],
+    groups: [{ id: 'mildang', heading: '밀당PT · 온라인 영어 학습 관리', period: '2022.02 – 2023.02' }],
   },
 ];
