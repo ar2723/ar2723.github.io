@@ -14,11 +14,11 @@ sidebarLabel: "Java 21 · Boot 4 전환"
 
 import code1 from './code/metlife-java21-boot4-1.java?raw';
 
-<Lead>마이데이터 시스템 API 레포를 Java 1.8·Spring Boot 2.2.6에서 Java 21·Spring Boot 4로 올려 로컬 테스트까지 마쳤고, 개발계·연계 테스트가 남아 있습니다. 지원이 끝난 버전이라 보안 패치와 라이브러리 업데이트를 받을 수 없는 상태였습니다. 프로젝트 유지보수 담당 개발자가 외부 API 노출 경로를 관리하는 채널 레포를 먼저 마이그레이션했고, 저는 그 수정 내역을 참고해 시스템 API 레포를 맡았습니다.</Lead>
+<Lead>마이데이터 시스템 API 레포를 Java 1.8·Spring Boot 2.2.6에서 Java 21·Spring Boot 4로 올려 로컬 테스트까지 마쳤고, 개발계·연계 테스트가 남아 있습니다. 지원이 끝난 버전이라 보안 패치와 라이브러리 업데이트를 받을 수 없는 상태였습니다.</Lead>
 
 <Steps>
 
-<Step title="기준 잡기">Gradle과 사내 라이브러리 모두 처음이라, 먼저 끝난 채널 레포의 `build.gradle`·Gradle Wrapper 변경 내역을 기준으로 차이를 정리하고 의존성과 설정을 맞췄습니다.</Step>
+<Step title="기준 잡기">외부 API 노출 경로를 관리하는 채널 레포는 유지보수 담당 개발자가 먼저 마이그레이션했고, 저는 그 수정 내역을 참고해 시스템 API 레포를 맡았습니다. Gradle과 사내 라이브러리 모두 처음이라, 먼저 끝난 채널 레포의 `build.gradle`·Gradle Wrapper 변경 내역을 기준으로 차이를 정리하고 의존성과 설정을 맞췄습니다.</Step>
 
 <Step title="의존성">
 - **jakarta**: `javax` 패키지를 일괄 전환하고, 사내 라이브러리의 `javax` 기반 JPA 컨버터는 jakarta 기반으로 새로 만들었습니다.

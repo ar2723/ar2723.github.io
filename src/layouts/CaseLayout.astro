@@ -20,7 +20,10 @@ const { slug, title, summary, description, tag, period, meta, key, group, prev, 
 // 돌아가기는 메인에서 보던 카드 자리로
 const back = `../index.html#card-${slug}`;
 const t = topics.find(t => t.groups.some(g => g.id === group));
-const here = t?.groups.find(g => g.id === group)?.side ?? t?.title ?? "";
+const g = t?.groups.find(g => g.id === group);
+const here = g?.side ?? t?.title ?? "";
+// 상단 정보에 보이는 회사·분류: 회사 소제목이 있으면 그것(예: 메트라이프생명 · 보험 고객관리), 없으면 분류 이름
+const place = g?.heading ?? t?.title ?? "";
 const url = `https://ar2723.github.io/cases/${slug}.html`;
 const pageTitle = `${title} · 정세영`;
 ---
@@ -35,6 +38,7 @@ const pageTitle = `${title} · 정세영`;
     <article class="case">
       <div class="case-meta">
         <span class="tag">{tag}</span>
+        <span class="place">{place}</span>
         <span>{period}</span>
         {meta.map(m => <span>{m}</span>)}
       </div>
