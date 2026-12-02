@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="styles.css?v=20261202g">
 <!-- 링크에 마우스를 올리면 다음 페이지를 미리 준비해 바로 뜨게 한다(Chromium 계열만, 나머지는 무시) -->
-<script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+<script is:inline type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -270,7 +270,7 @@
 
 </main>
 </div>
-<script>
+<script is:inline>
 (() => {
   const links = [...document.querySelectorAll(".side-top a")];
   const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));

@@ -11,12 +11,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css?v=20261202g">
-<style>
+<style is:inline>
   .nf-path { font-size: 0.9rem; color: var(--muted); }
   .nf-links { display: grid; justify-items: start; }
 </style>
 <!-- 링크에 마우스를 올리면 다음 페이지를 미리 준비해 바로 뜨게 한다(Chromium 계열만, 나머지는 무시) -->
-<script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+<script is:inline type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
@@ -30,7 +30,7 @@
     <a class="back" href="/">← 포트폴리오 첫 화면으로</a>
   </nav>
 </main>
-<script>
+<script is:inline>
 (() => {
   const el = document.getElementById("req");
   let path = location.pathname;
