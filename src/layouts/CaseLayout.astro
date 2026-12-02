@@ -1,6 +1,8 @@
 ---
 // 사례 페이지 틀. 내용은 src/content/cases/<slug>.mdx 의 frontmatter와 본문에서 온다.
 import BaseHead from '../components/BaseHead.astro';
+import CaseNav from '../components/case/CaseNav.astro';
+import { topics } from '../data/sections';
 interface Props {
   slug: string;
   title: string;
@@ -10,8 +12,15 @@ interface Props {
   period: string;
   meta: string[];
   key?: string;
+  group: string;
+  prev?: { slug: string; title: string; place: string };
+  next?: { slug: string; title: string; place: string };
 }
-const { slug, title, summary, description, tag, period, meta, key } = Astro.props;
+const { slug, title, summary, description, tag, period, meta, key, group, prev, next } = Astro.props;
+// 돌아가기는 메인에서 보던 카드 자리로
+const back = `../index.html#card-${slug}`;
+const t = topics.find(t => t.groups.some(g => g.id === group));
+const here = t?.groups.find(g => g.id === group)?.side ?? t?.title ?? "";
 const url = `https://ar2723.github.io/cases/${slug}.html`;
 const pageTitle = `${title} · 정세영`;
 ---
@@ -22,7 +31,7 @@ const pageTitle = `${title} · 정세영`;
 </head>
 <body class="case-page">
 <main class="wrap" id="main">
-  <a class="back" href="../index.html#cases">← 포트폴리오로 돌아가기</a>
+  <a class="back" href={back}>← 포트폴리오로 돌아가기</a>
     <article class="case">
       <div class="case-meta">
         <span class="tag">{tag}</span>
@@ -35,7 +44,8 @@ const pageTitle = `${title} · 정세영`;
         <slot />
       </div>
     </article>
-  <a class="back" href="../index.html#cases">← 포트폴리오로 돌아가기</a>
+  <CaseNav here={here} prev={prev} next={next} />
+  <a class="back" href={back}>← 포트폴리오로 돌아가기</a>
 </main>
 </body>
 </html>

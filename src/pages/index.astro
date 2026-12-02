@@ -2,6 +2,8 @@
 import BaseHead from '../components/BaseHead.astro';
 import SideCases from '../components/home/SideCases.astro';
 import Footprints from '../components/home/Footprints.astro';
+import { featuredCases } from '../data/cases';
+const featured = await featuredCases();
 ---
 <!doctype html>
 <html lang="ko">
@@ -41,11 +43,7 @@ import Footprints from '../components/home/Footprints.astro';
       <dt>자격</dt>
       <dd>정보처리기사 · SQLD</dd>
       <dt>사례</dt>
-      <dd><ul>
-        <li><a href="cases/welfare-holiday.html">임시공휴일 하나로 9개 카드사 환급이 어긋난 장애 대응</a></li>
-        <li><a href="cases/kcp-pg-signature.html">KCP PG 정산 API 전자서명 모듈 구현</a></li>
-        <li><a href="cases/linus-saml-sso.html">Canvas SAML SSO 서명 검증 구현</a></li>
-      </ul></dd>
+      <dd><ul>{featured.map(p => <li><a href={`cases/${p.entry.id}.html`}>{p.entry.data.title}</a></li>)}</ul></dd>
     </dl>
     <div class="stack" aria-label="주요 기술">
       <span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">MyBatis</span><span class="chip">Oracle</span><span class="chip">JSP · jQuery</span><span class="chip">Shell 배치 · cron</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">nginx</span>

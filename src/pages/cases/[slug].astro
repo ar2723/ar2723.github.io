@@ -1,5 +1,6 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { casesInPageOrder, placeName } from '../../data/cases';
 import CaseLayout from '../../layouts/CaseLayout.astro';
 import Lead from '../../components/case/Lead.astro';
 import Steps from '../../components/case/Steps.astro';
@@ -11,13 +12,21 @@ import Flows from '../../components/case/Flows.astro';
 import Code from '../../components/case/Code.astro';
 import CodeSteps from '../../components/case/CodeSteps.astro';
 
+// 메인 발자취와 같은 순서로 이전·다음 사례를 잇는다
 export async function getStaticPaths() {
-  const cases = await getCollection('cases', c => !c.data.draft);
-  return cases.map(c => ({ params: { slug: c.id }, props: { entry: c } }));
+  const list = await casesInPageOrder();
+  const link = (i: number) => {
+    const p = list[i];
+    return p && { slug: p.entry.id, title: p.entry.data.title, place: placeName(p) };
+  };
+  return list.map((p, i) => ({
+    params: { slug: p.entry.id },
+    props: { entry: p.entry, prev: link(i - 1), next: link(i + 1) },
+  }));
 }
-const { entry } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 ---
-<CaseLayout slug={entry.id} {...entry.data}>
+<CaseLayout slug={entry.id} {...entry.data} prev={prev} next={next}>
   <Content components={{ Lead, Steps, Step, More, NewTab, Shot, Flows, Code, CodeSteps }} />
 </CaseLayout>

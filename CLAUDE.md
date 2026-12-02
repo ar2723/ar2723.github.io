@@ -13,7 +13,7 @@
 
 | 위치 | 내용 |
 |---|---|
-| `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `draft` |
+| `src/content/cases/<slug>.mdx` | 사례 하나. 파일 이름이 주소(`/cases/<slug>.html`). frontmatter: `title`(h1·탭 제목·og:title), `summary`(카드 요약 = og:description), `description`, `tag`, `period`, `meta`, `key`(본문 숫자로 쓴 요약 한 줄, 없으면 생략), `group`, `sortDate`, `sidebarLabel`, `featured`(대표 사례), `draft` |
 | `src/content/cases/_template.mdx` | 새 사례 템플릿(쓰는 법 주석 포함). `_`로 시작하면 사이트에 안 올라간다 |
 | `src/content/cases/code/` | 사례에 넣는 실제 코드(`.xml`·`.java`·`.conf`). MDX에서 `?raw`로 불러온다 |
 | `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps` |
@@ -26,7 +26,7 @@
 
 ## 수정 규칙
 
-- **사례 추가·수정은 MDX 파일 하나만 고친다**: 새 사례는 `_template.mdx`를 복사한다. 카드·사이드바·OG 메타·정렬은 frontmatter에서 자동으로 만들어진다. 쓰는 중에는 `draft: true`로 두면 사이트에 안 올라간다.
+- **사례 추가·수정은 MDX 파일 하나만 고친다**: 새 사례는 `_template.mdx`를 복사한다. 카드·사이드바·OG 메타·정렬, 사례 페이지 아래 이전·다음 사례(메인 순서), 돌아가기(보던 카드 `#card-<slug>`)는 frontmatter에서 자동으로 만들어진다. `featured: true`인 사례(3개 안팎)는 약력 "사례"와 발자취 맨 위 "대표 사례"에 나온다. 쓰는 중에는 `draft: true`로 두면 사이트에 안 올라간다.
 - **본문 쓰는 법**: `<Step title="…">`를 한 줄로 쓰면 문장 그대로, 줄을 바꿔 `- `로 쓰면 목록이 된다. 단계마다 처음 보이는 내용은 핵심 2~3줄로 두고, 세부는 `<More>` 안에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다. 따옴표·`~`·주소는 그대로 나온다(smartypants·gfm 꺼 둠).
 - **코드**: 실제 코드(XML 등)는 `code/` 폴더 파일로 두고 `<Code label="… 예시" code={…} />`(가로 스크롤, `[[가릴 부분]]`은 가림 표시, 주석은 흐리게). MDX 안에 직접 쓰면 줄 앞 공백이 2칸씩 사라진다. 번호 매긴 단계 설명은 `<CodeSteps code={`…`} />`(줄마다 한 단계, `//` 줄은 흐리게).
 - **링크·그림**: 새 탭 링크는 `<NewTab href>`, 그림은 `<Shot src alt width height>`(캡션 뒤 "(누르면 크게 보기)" 자동). 화면 낭독기용 안내와 인쇄 시 숨김이 컴포넌트에 들어 있다.

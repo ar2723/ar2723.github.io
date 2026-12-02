@@ -4,9 +4,11 @@ import { topics } from '../../data/sections';
 import { casesByGroup } from '../../data/cases';
 import CaseCard from './CaseCard.astro';
 import GroupBlock from './GroupBlock.astro';
+import Featured from './Featured.astro';
 const { byGroup } = await casesByGroup();
 ---
 <div class="topics">
+  <Featured />
   {topics.map(t => (
     <div class="topic" id={t.id}>
       <div class="topic-head"><h3>{t.title}</h3>{t.period && <span>{t.period}</span>}</div>

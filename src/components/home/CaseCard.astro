@@ -4,7 +4,7 @@ interface Props { entry: Case }
 const { entry } = Astro.props;
 const { tag, period, title, summary } = entry.data;
 ---
-<a class="card" href={`cases/${entry.id}.html`}>
+<a class="card" id={`card-${entry.id}`} href={`cases/${entry.id}.html`}>
   <div class="card-meta"><span class="tag">{tag}</span><span>{period}</span></div>
   <strong>{title}</strong>
   <p>{summary}</p>

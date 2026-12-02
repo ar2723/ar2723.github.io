@@ -17,6 +17,7 @@ const cases = defineCollection({
     group: z.string(),            // 발자취 묶음(src/data/sections.ts의 group id)
     sortDate: z.string(),         // 정렬용 시작 시점(YYYY-MM, 모르면 YYYY)
     sidebarLabel: z.string(),     // 사이드바에 보이는 짧은 이름
+    featured: z.boolean().default(false), // true면 첫 화면 약력과 발자취 맨 위 "대표 사례"에 나온다(3개 안팎)
     draft: z.boolean().default(false), // true면 사이트에 올리지 않는다
   }),
 });
