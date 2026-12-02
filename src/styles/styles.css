@@ -380,9 +380,9 @@ ol.rules small { display: block; color: var(--muted); font-size: 0.85rem; }
   .side-cases summary:hover { color: var(--accent); }
   .side-cases details ul { display: grid; gap: 2px; margin: 2px 0 6px 5px; padding-left: 12px; border-left: 1px solid var(--line); }
   .side-cases details a { display: block; padding: 3px 0; font-size: 0.82rem; line-height: 1.45; }
-  /* 본문 맨 위 "대표 사례"로 가는 바로가기(사례 목록 맨 앞) */
-  .side-cases a.side-featured { display: flex; align-items: center; min-height: 30px; font-size: 0.86rem; font-weight: 600; color: var(--fg); }
-  .side-cases a.side-featured:hover { color: var(--accent); }
+  /* 본문 맨 위 "대표 사례"로 가는 바로가기(사례 목록 맨 앞). 회사 이름과 헷갈리지 않게 강조색 링크로 */
+  .side-cases a.side-featured { display: flex; align-items: center; min-height: 30px; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+  .side-cases a.side-featured:hover { text-decoration: underline; text-underline-offset: 3px; }
   .side-cat { margin: 8px 0 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
   .side-cat:first-child { margin-top: 0; }
   /* 실무는 회사별 링크를 펼쳐 두고, 나머지 분류는 접었다 편다(분류 이름이 summary) */
