@@ -19,12 +19,12 @@ featured: true
 <Step title="과제">KCP에서 암호화된 개인키 파일(PEM)과 그 비밀번호를 받았고, 요청 데이터를 SHA256withRSA 방식으로 서명해서 보내야 했습니다.</Step>
 
 <Step title="해결">
-- PEM, 개인키 암호화, 전자서명 개념을 GPT로 먼저 정리하고, 쓸 라이브러리(Bouncy Castle)는 검색으로 확인했습니다.
+- PEM, 개인키 암호화, 전자서명 개념을 ChatGPT로 먼저 정리하고, 쓸 라이브러리(Bouncy Castle)는 검색으로 확인했습니다.
 - 개인키를 읽어 비밀번호로 풀고, 서명을 만들어 Base64로 인코딩하는 모듈을 작성했습니다.
 
 <More>
 - API 문서로 요청 규격을 확인하고, 서명을 만드는 과정을 단계별로 나눠 접근했습니다.
-- 디버깅하면서 단계마다 결과가 맞는지 확인했고, 모르는 부분은 개발팀장님께 물어서 확인했습니다.
+- 디버깅하면서 단계마다 결과가 맞는지 확인했고, 모르는 부분은 개발팀장에게 물어서 확인했습니다.
 </More>
 </Step>
 
@@ -47,7 +47,7 @@ featured: true
 <Step title="남긴 것">
 서명 모듈과 개념을 블로그에 정리했습니다.<br /><NewTab href="https://velog.io/@ar2723/Java-SHA256withRSA-%EC%84%9C%EB%AA%85%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%9D%B8%EC%BD%94%EB%94%A9-%EC%B2%98%EB%A6%AC">Velog: SHA256withRSA 서명데이터 인코딩 처리</NewTab>
 
-<More summary="GPT와 함께 만든 코드를 지금 다시 짠다면">
+<More summary="ChatGPT와 함께 만든 코드를 지금 다시 짠다면">
 - 개인키는 서버가 뜰 때 한 번만 읽어 둡니다. 키 비밀번호가 틀리면 첫 요청이 아니라 서버 시작 때 바로 알 수 있습니다.
 - 개인키 객체로 바꾸는 세 단계(`getEncoded` → `PKCS8EncodedKeySpec` → `KeyFactory`)를 Bouncy Castle의 `JcaPEMKeyConverter` 한 줄로 줄입니다.
 - 문자열을 바이트로 바꿀 때 문자셋을 직접 지정합니다. 기본 문자셋을 따르면 로컬(Windows)과 운영(Linux)에서 서명 값이 달라질 수 있습니다.
