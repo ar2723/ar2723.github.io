@@ -1,0 +1,12 @@
+---
+import type { Case } from '../../data/cases';
+interface Props { entry: Case }
+const { entry } = Astro.props;
+const { tag, period, title, summary } = entry.data;
+---
+<a class="card" href={`cases/${entry.id}.html`}>
+  <div class="card-meta"><span class="tag">{tag}</span><span>{period}</span></div>
+  <strong>{title}</strong>
+  <p>{summary}</p>
+  <span class="go">자세히 보기 →</span>
+</a>

@@ -1,5 +1,6 @@
 ---
 // 사례 페이지 틀. 내용은 src/content/cases/<slug>.mdx 의 frontmatter와 본문에서 온다.
+import BaseHead from '../components/BaseHead.astro';
 interface Props {
   slug: string;
   title: string;
@@ -17,29 +18,7 @@ const pageTitle = `${title} · 정세영`;
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{pageTitle}</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href={url}>
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="정세영 개발 포트폴리오">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:url" content={url}>
-<meta property="og:title" content={pageTitle}>
-<meta property="og:description" content={summary}>
-<meta property="og:image" content="https://ar2723.github.io/images/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="정세영 · Java/Spring 백엔드 개발자 · 3년차">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content={description}>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../styles.css?v=20261202g">
-<!-- 링크에 마우스를 올리면 다음 페이지를 미리 준비해 바로 뜨게 한다(Chromium 계열만, 나머지는 무시) -->
-<script is:inline type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+<BaseHead title={pageTitle} description={description} ogDescription={summary} url={url} />
 </head>
 <body class="case-page">
 <main class="wrap" id="main">

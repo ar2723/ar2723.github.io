@@ -1,0 +1,12 @@
+---
+// 회사 묶음: 소제목(회사 · 업무, 기간)과 카드
+import type { Group } from '../../data/sections';
+import type { Case } from '../../data/cases';
+import CaseCard from './CaseCard.astro';
+interface Props { g: Group; cases: Case[] }
+const { g, cases } = Astro.props;
+---
+<div class="group" id={`g-${g.id}`}>
+  <div class="group-head"><h4>{g.heading}</h4><span>{g.period}</span></div>
+  <div class="cards">{cases.map(c => <CaseCard entry={c} />)}</div>
+</div>

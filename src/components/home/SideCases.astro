@@ -1,0 +1,22 @@
+---
+// 사이드바의 사례 목록(1100px 이상에서 보임)
+import { topics } from '../../data/sections';
+import { casesByGroup } from '../../data/cases';
+const { byGroup } = await casesByGroup();
+---
+<div class="side-cases">
+  {topics.map(t => t.sidebar === 'open' ? (
+    <Fragment>
+      <p class="side-cat">{t.title}</p>
+      {t.groups.map(g => (
+        <Fragment>
+          <p class="side-co">{g.side}</p>
+          <ul>{byGroup(t, g.id).map(c => <li><a href={`cases/${c.id}.html`}>{c.data.sidebarLabel}</a></li>)}</ul>
+        </Fragment>
+      ))}
+    </Fragment>
+  ) : (
+    <details><summary>{t.title}</summary>
+      <ul>{t.groups.flatMap(g => byGroup(t, g.id)).map(c => <li><a href={`cases/${c.id}.html`}>{c.data.sidebarLabel}</a></li>)}</ul></details>
+  ))}
+</div>

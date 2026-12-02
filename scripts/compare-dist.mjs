@@ -19,6 +19,13 @@ const norm = s => s.replace(/^<!doctype html>/i, '<!doctype html>').replace(/\r\
   .replace(/<dd><p>((?:(?!<\/p>).)*)<\/p>(?=<details|<ul)/g, '<dd>$1 ')
   .replace(/> </g, '><')
   .trim();
+// <head>는 순서가 화면에 영향이 없으므로 태그를 정렬해 비교하고, 공통 CSS 링크(styles.css?v= ↔ /_astro/*.css)는 뺀다
+const headNorm = s => s.replace(/<head>([\s\S]*?)<\/head>/, (_, h) => {
+  const tags = h.match(/<(title|style|script)[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[^>]+>/g) || [];
+  return '<head>' + tags.map(t => t.replace(/\s+/g, ' ').trim())
+    .filter(t => !/<link rel="stylesheet" href="[^"]*(styles\.css\?v=|\/_astro\/)/.test(t))
+    .sort().join('') + '</head>';
+});
 // <pre> 안은 공백도 화면에 보이므로 그대로 비교한다
 const pres = s => [...s.replace(/\r\n/g, '\n').matchAll(/<pre[\s\S]*?<\/pre>/g)].map(m => m[0]);
 const textExt = ['.html', '.css', '.svg'];
@@ -42,7 +49,7 @@ for (const f of walk(dist)) {
   const pa = pres(before.toString()), pb = pres(after.toString());
   pa.forEach((p, k) => { if (p !== pb[k]) { console.log(`DIFF(pre #${k + 1}) ${rel}\n  ${ref}: ${JSON.stringify(p).slice(0, 400)}\n  dist: ${JSON.stringify(pb[k] ?? '').slice(0, 400)}`); bad++; } });
   if (pa.length !== pb.length) { console.log(`DIFF(pre count) ${rel}`); bad++; }
-  const a = norm(before.toString()), b = norm(after.toString());
+  const a = norm(headNorm(before.toString())), b = norm(headNorm(after.toString()));
   if (a === b) continue;
   bad++;
   let i = 0; while (i < a.length && a[i] === b[i]) i++;

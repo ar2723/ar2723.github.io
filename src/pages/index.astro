@@ -1,29 +1,12 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import SideCases from '../components/home/SideCases.astro';
+import Footprints from '../components/home/Footprints.astro';
+---
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 복지카드 정산·카드사 대외계 운영, SAML·OIDC SSO 연동, Java 21·Spring Boot 4 전환, 보안 취약점 조치.">
-<title>정세영 개발 포트폴리오</title>
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="canonical" href="https://ar2723.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="정세영 개발 포트폴리오">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://ar2723.github.io/">
-<meta property="og:title" content="정세영 개발 포트폴리오">
-<meta property="og:description" content="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 복지카드 정산·카드사 대외계 운영, SAML·OIDC SSO 연동, Java 21·Spring Boot 4 전환, 보안 취약점 조치.">
-<meta property="og:image" content="https://ar2723.github.io/images/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="정세영 · Java/Spring 백엔드 개발자 · 3년차">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261202g">
-<!-- 링크에 마우스를 올리면 다음 페이지를 미리 준비해 바로 뜨게 한다(Chromium 계열만, 나머지는 무시) -->
-<script is:inline type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
+<BaseHead title="정세영 개발 포트폴리오" description="Java/Spring 백엔드 개발자 정세영의 포트폴리오. 복지카드 정산·카드사 대외계 운영, SAML·OIDC SSO 연동, Java 21·Spring Boot 4 전환, 보안 취약점 조치." url="https://ar2723.github.io/" type="website" />
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -35,27 +18,7 @@
     <li><a href="#career">경력</a></li>
     <li><a href="#cases">발자취</a></li>
   </ul>
-  <div class="side-cases">
-    <p class="side-cat">실무</p>
-    <p class="side-co">메트라이프</p>
-    <ul><li><a href="cases/metlife-ping-sso.html">Ping OIDC SSO 전환</a></li><li><a href="cases/metlife-java21-boot4.html">Java 21 · Boot 4 전환</a></li><li><a href="cases/metlife-jsp-exposure.html">보안 취약점 조치</a></li></ul>
-    <p class="side-co">라이너스</p>
-    <ul><li><a href="cases/linus-saml-sso.html">Canvas SAML SSO</a></li></ul>
-    <p class="side-co">위엔 · 이제너두</p>
-    <ul>
-      <li><a href="cases/welfare-batch-order.html">배치 순서 이중 환급</a></li>
-      <li><a href="cases/kcp-pg-signature.html">KCP PG 전자서명</a></li>
-      <li><a href="cases/welfare-holiday.html">임시공휴일 환급 장애</a></li>
-      <li><a href="cases/welfare-batch-column.html">자동신청 배치 중단</a></li>
-      <li><a href="cases/health-settlement.html">건강검진 정산 배치</a></li>
-    </ul>
-    <details><summary>개인 프로젝트</summary>
-      <ul><li><a href="cases/bookmate-refactoring.html">북메이트 리팩토링</a></li><li><a href="cases/bookmate-security-review.html">운영 서버 보안 재점검</a></li><li><a href="cases/minipc-game-server.html">미니PC 개인 서버 운영</a></li></ul></details>
-    <details><summary>AI 활용</summary>
-      <ul><li><a href="cases/ai-daily-server-report.html">매일 서버 점검 보고서</a></li></ul></details>
-    <details><summary>개발자 전향</summary>
-      <ul><li><a href="cases/mildang-coda.html">밀당PT · 개발에 관심을 갖게 된 계기</a></li></ul></details>
-  </div>
+  <SideCases />
 </nav>
 
 <main class="wrap" id="main" tabindex="-1">
@@ -122,139 +85,7 @@
 
   <section id="cases-sec" aria-labelledby="cases">
     <h2 id="cases">발자취</h2>
-    <div class="topics">
-
-      <div class="topic" id="t-work">
-        <div class="topic-head"><h3>실무</h3></div>
-        <div class="groups">
-
-          <div class="group" id="g-metlife">
-            <div class="group-head"><h4>메트라이프생명 · 보험 고객관리</h4><span>2026.04 –</span></div>
-            <div class="cards">
-              <a class="card" href="cases/metlife-ping-sso.html">
-                <div class="card-meta"><span class="tag">연동</span><span>2026.11 –</span></div>
-                <strong>Spring 3 레거시 시스템의 로그인을 Ping OIDC SSO로 전환</strong>
-                <p>다른 시스템에서 들어오는 기존 경로는 그대로 둔 채, 로그인을 Ping의 Authorization Code 방식 SSO로 바꿨습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/metlife-java21-boot4.html">
-                <div class="card-meta"><span class="tag">마이그레이션</span><span>2026.10 –</span></div>
-                <strong>Java 1.8·Spring Boot 2.2 API를 Java 21·Boot 4로 올리며 만난 문제들</strong>
-                <p>먼저 끝난 채널 레포를 참고해 시스템 API 레포의 의존성을 고치고, 전체 API 목록을 정리해 로컬 테스트까지 마쳤습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/metlife-jsp-exposure.html">
-                <div class="card-meta"><span class="tag">보안 조치</span><span>2026.07 – 09</span></div>
-                <strong>보안 점검 지적 두 건을 웹서버 설정에서 풀어 본 일</strong>
-                <p>JSP 소스 노출은 요청 흐름을 따라가 웹서버 설정에서 막았고, 소스를 고칠 수 없는 보고서 요청은 웹서버로 막을 수 있는 범위를 확인해 정리했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="group" id="g-linus">
-            <div class="group-head"><h4>라이너스 · 에듀테크 LMS</h4><span>2025.07 – 2025.09</span></div>
-            <div class="cards">
-              <a class="card" href="cases/linus-saml-sso.html">
-                <div class="card-meta"><span class="tag">연동</span><span>2025.07 – 09</span></div>
-                <strong>미구현이던 서명 검증을 구현해 Canvas SAML SSO 연동 완성</strong>
-                <p>아직 구현되지 않았던 서명 검증을 붙여, 인증서로 서명을 확인해야 로그인되는 SSO로 완성했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="group" id="g-ween">
-            <div class="group-head"><h4>위엔 · 이제너두 복지 플랫폼</h4><span>2023.11 – 2025.07</span></div>
-            <div class="cards">
-              <a class="card" href="cases/welfare-batch-order.html">
-                <div class="card-meta"><span class="tag">장애 대응</span><span>2025.02</span></div>
-                <strong>배치 순서를 바꿨다가 취소된 결제에 환급이 나간 일</strong>
-                <p>배치 선후 관계를 놓쳐 생긴 이중 환급을, 환급 취소 전문을 직접 작성해 손실 없이 회수했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/kcp-pg-signature.html">
-                <div class="card-meta"><span class="tag">연동</span><span>2024.12 – 2025.01</span></div>
-                <strong>KCP PG 정산 API 연동: 암호화된 개인키로 전자서명 만들기</strong>
-                <p>처음 접한 개인키·전자서명 개념을 정리해 SHA256withRSA 서명 모듈을 만들고 정산 API 연동을 마쳤습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/welfare-holiday.html">
-                <div class="card-meta"><span class="tag">장애 대응</span><span>2024.10</span></div>
-                <strong>임시공휴일 하나가 빠져서 9개 카드사 환급이 어긋난 날</strong>
-                <p>카드사별로 환급을 재처리하고, 운영 작업을 인수인계 문서로 남기는 일의 중요성을 정리했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/welfare-batch-column.html">
-                <div class="card-meta"><span class="tag">장애 대응</span><span>2024.08</span></div>
-                <strong>컬럼 하나를 추가했다가 자동신청 배치가 5일간 멈춘 일</strong>
-                <p>프로시저 영향도를 놓쳐 멈춘 배치를 복구하고, 잘못 처리된 건을 되돌렸습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-              <a class="card" href="cases/health-settlement.html">
-                <div class="card-meta"><span class="tag">개발</span><span>2023.11 – 2024</span></div>
-                <strong>첫 프로젝트에서 맡은 건강검진 운영비 정산 배치와 선입금 차감 로직</strong>
-                <p>이어받은 정산 배치와 선입금 차감 로직을 플로우 차트와 케이스별 테스트로 검증했습니다.</p>
-                <span class="go">자세히 보기 →</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="topic" id="t-personal">
-        <div class="topic-head"><h3>개인 프로젝트</h3><span>2026 –</span></div>
-        <div class="cards">
-          <a class="card" href="cases/bookmate-refactoring.html">
-            <div class="card-meta"><span class="tag">리팩토링 · 운영</span><span>2026</span></div>
-            <strong>2023년 팀 프로젝트를 다시 꺼내 단계별로 고치고 직접 운영하기</strong>
-            <p>북메이트를 단계별로 리팩토링하고, 미니PC에 직접 배포해 운영하고 있습니다.</p>
-            <span class="go">자세히 보기 →</span>
-          </a>
-          <a class="card" href="cases/bookmate-security-review.html">
-            <div class="card-meta"><span class="tag">보안 · 운영</span><span>2026.11 – 12</span></div>
-            <strong>운영 중인 서비스의 보안 재점검과 조치</strong>
-            <p>2주치 로그로 위협을 확인하고, 다른 회원으로 행세할 수 있던 취약점과 권한 누락, 과한 계정·DB 권한, 차단과 백업의 빈틈을 고쳤습니다.</p>
-            <span class="go">자세히 보기 →</span>
-          </a>
-          <a class="card" href="cases/minipc-game-server.html">
-            <div class="card-meta"><span class="tag">운영 · 보안</span><span>2026.11 –</span></div>
-            <strong>미니PC 개인 서버 운영하기</strong>
-            <p>집에 둔 미니PC 한 대로 북메이트와 취미용 게임 서버를 직접 운영하며 보안, 감시, 백업, 접속 관리를 갖췄습니다.</p>
-            <span class="go">자세히 보기 →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="topic" id="t-ai">
-        <div class="topic-head"><h3>AI 활용</h3><span>2026.12 –</span></div>
-        <div class="cards">
-          <a class="card" href="cases/ai-daily-server-report.html">
-            <div class="card-meta"><span class="tag">자동화 · AI</span><span>2026.12 –</span></div>
-            <strong>AI로 매일 서버 점검 보고서 만들기</strong>
-            <p>미니PC가 모은 하루치 로그를 매일 아침 Claude 예약 작업이 읽고, 활동·보안 점검 보고서를 Notion에 기재합니다.</p>
-            <span class="go">자세히 보기 →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="topic" id="t-start">
-        <div class="topic-head"><h3>개발자 전향</h3></div>
-        <div class="group" id="g-mildang">
-          <div class="group-head"><h4>밀당PT · 영어 교육</h4><span>2022.02 – 2023.02</span></div>
-          <div class="cards">
-            <a class="card" href="cases/mildang-coda.html">
-              <div class="card-meta"><span class="tag">전향 계기</span><span>2022 – 2023</span></div>
-              <strong>Coda로 학생 데이터를 정리하며 개발에 관심을 갖게 된 계기</strong>
-              <p>데이터를 정리하고 뷰를 만드는 일에서 성취감을 느껴, 개발자로 진로를 바꿨습니다.</p>
-              <span class="go">자세히 보기 →</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <Footprints />
   </section>
 
   <!-- 운영 원칙 섹션: 문구 정리 전까지 숨김(별도 페이지로 분리 검토 중). 다시 보이려면 hidden 속성을 지운다. -->

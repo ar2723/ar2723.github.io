@@ -1,0 +1,41 @@
+---
+// 모든 페이지 공통 <head>. 공통 스타일(styles.css)도 여기서 불러온다(빌드 때 해시가 붙은 파일로 연결됨).
+import '../styles/styles.css';
+interface Props {
+  title: string;            // <title>, og:title
+  description?: string;     // meta description
+  url?: string;             // 있으면 canonical·Open Graph를 넣는다
+  type?: 'website' | 'article';
+  ogDescription?: string;   // 없으면 description
+  noindex?: boolean;
+}
+const { title, description, url, type = 'article', ogDescription = description, noindex = false } = Astro.props;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{noindex && <meta name="robots" content="noindex">}
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{url && (
+  <Fragment>
+    <link rel="canonical" href={url}>
+    <meta property="og:type" content={type}>
+    <meta property="og:site_name" content="정세영 개발 포트폴리오">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:url" content={url}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={ogDescription}>
+    <meta property="og:image" content="https://ar2723.github.io/images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="정세영 · Java/Spring 백엔드 개발자 · 3년차">
+    <meta name="twitter:card" content="summary_large_image">
+  </Fragment>
+)}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<slot />
+<!-- 링크에 마우스를 올리면 다음 페이지를 미리 준비해 바로 뜨게 한다(Chromium 계열만, 나머지는 무시) -->
+<script is:inline type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>

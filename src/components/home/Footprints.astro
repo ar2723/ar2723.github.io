@@ -1,0 +1,22 @@
+---
+// 본문 "발자취": 분류마다 구분선, 실무는 회사별 소제목
+import { topics } from '../../data/sections';
+import { casesByGroup } from '../../data/cases';
+import CaseCard from './CaseCard.astro';
+import GroupBlock from './GroupBlock.astro';
+const { byGroup } = await casesByGroup();
+---
+<div class="topics">
+  {topics.map(t => (
+    <div class="topic" id={t.id}>
+      <div class="topic-head"><h3>{t.title}</h3>{t.period && <span>{t.period}</span>}</div>
+      {t.groups.length === 1 && !t.groups[0].heading ? (
+        <div class="cards">{byGroup(t, t.groups[0].id).map(c => <CaseCard entry={c} />)}</div>
+      ) : t.groups.length === 1 ? (
+        <GroupBlock g={t.groups[0]} cases={byGroup(t, t.groups[0].id)} />
+      ) : (
+        <div class="groups">{t.groups.map(g => <GroupBlock g={g} cases={byGroup(t, g.id)} />)}</div>
+      )}
+    </div>
+  ))}
+</div>
