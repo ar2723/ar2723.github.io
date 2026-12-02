@@ -15,10 +15,10 @@ const cases = defineCollection({
     period: z.string(),           // 화면에 보이는 기간(예: 2024.12 – 2025.01)
     meta: z.array(z.string()).default([]), // 기간 뒤에 붙는 짧은 정보
     key: z.string().optional(),   // 제목 아래 숫자 요약 한 줄
-    group: z.string(),            // 발자취 묶음(src/data/sections.ts의 group id)
+    group: z.string(),            // 사례 목록 묶음(src/data/sections.ts의 group id)
     sortDate: z.string(),         // 정렬용 시작 시점(YYYY-MM, 모르면 YYYY)
     sidebarLabel: z.string(),     // 사이드바에 보이는 짧은 이름
-    featured: z.boolean().default(false), // true면 첫 화면 약력과 발자취 맨 위 "대표 사례"에 나온다(3개 안팎)
+    featured: z.boolean().default(false), // true면 첫 화면 약력과 사례 목록 맨 위 "대표 사례"에 나온다(3개 안팎)
     draft: z.boolean().default(false), // true면 사이트에 올리지 않는다
   }),
 });

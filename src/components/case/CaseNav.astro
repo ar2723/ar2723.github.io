@@ -1,5 +1,5 @@
 ---
-// 사례 페이지 아래 이전·다음 사례(메인 발자취 순서). 다른 묶음으로 넘어가면 묶음 이름을 같이 보여 준다.
+// 사례 페이지 아래 이전·다음 사례(메인 사례 목록 순서). 다른 묶음으로 넘어가면 묶음 이름을 같이 보여 준다.
 interface Link { slug: string; title: string; place: string }
 interface Props { here: string; prev?: Link; next?: Link }
 const { here, prev, next } = Astro.props;

@@ -13,7 +13,7 @@ import Code from '../../components/case/Code.astro';
 import CodeSteps from '../../components/case/CodeSteps.astro';
 import Part from '../../components/case/Part.astro';
 
-// 메인 발자취와 같은 순서로 이전·다음 사례를 잇는다
+// 메인 사례 목록와 같은 순서로 이전·다음 사례를 잇는다
 export async function getStaticPaths() {
   const list = await casesInPageOrder();
   const link = (i: number) => {

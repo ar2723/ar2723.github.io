@@ -19,7 +19,7 @@ export async function casesByGroup() {
   return { byGroup };
 }
 
-// 메인 발자취에 보이는 순서 그대로 펼친 목록(사례 페이지의 이전·다음에 쓴다)
+// 메인 사례 목록에 보이는 순서 그대로 펼친 목록(사례 페이지의 이전·다음에 쓴다)
 export async function casesInPageOrder(): Promise<Placed[]> {
   const { byGroup } = await casesByGroup();
   return topics.flatMap(t => t.groups.flatMap(g => byGroup(t, g.id).map(entry => ({ entry, topic: t, group: g }))));

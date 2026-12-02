@@ -17,8 +17,8 @@
 | `src/content/cases/_template.mdx` | 새 사례 템플릿(쓰는 법 주석 포함). `_`로 시작하면 사이트에 안 올라간다 |
 | `src/content/cases/code/` | 사례에 넣는 실제 코드(`.xml`·`.java`·`.conf`). MDX에서 `?raw`로 불러온다 |
 | `src/components/case/` | 사례 본문 컴포넌트: `Lead`, `Steps`/`Step`, `More`("자세히"), `NewTab`, `Shot`(그림)·`Flows`, `Code`, `CodeSteps`, `Part`(한 사례에 여러 건을 묶을 때 건별 소제목) |
-| `src/data/sections.ts` | 발자취 분류(실무 → 개인 프로젝트 → AI 활용 → 개발자 전향)와 회사 묶음(소제목·기간·사이드바 이름) |
-| `src/pages/index.astro` | 머리말(약력), 경력 타임라인, 발자취·사이드바(`components/home/`이 데이터로 생성) |
+| `src/data/sections.ts` | 사례 목록 분류(실무 → 개인 프로젝트 → AI 활용 → 개발자 전향)와 회사 묶음(소제목·기간·사이드바 이름) |
+| `src/pages/index.astro` | 머리말(약력), 경력 타임라인, 사례 목록·사이드바(`components/home/`이 데이터로 생성) |
 | `src/pages/404.astro` | GitHub Pages가 없는 주소마다 보여 주는 페이지. 경로는 `/`로 시작하는 절대 경로 |
 | `src/layouts/CaseLayout.astro`, `src/components/BaseHead.astro` | 사례 페이지 틀, 모든 페이지 공통 `<head>`(메타·OG·폰트·미리 불러오기 스크립트·CSS) |
 | `src/styles/styles.css` | 공통 스타일. 휴대폰(~600px)·태블릿(~1024px)·데스크톱, 다크 모드, 페이지 전환(`@view-transition`), 인쇄 |
@@ -26,7 +26,7 @@
 
 ## 수정 규칙
 
-- **사례 추가·수정은 MDX 파일 하나만 고친다**: 새 사례는 `_template.mdx`를 복사한다. 카드·사이드바·OG 메타·정렬, 사례 페이지 아래 이전·다음 사례(메인 순서), 돌아가기(보던 카드 `#card-<slug>`)는 frontmatter에서 자동으로 만들어진다. `featured: true`인 사례(3개 안팎)는 약력 "사례"와 발자취 맨 위 "대표 사례"에 나온다. 쓰는 중에는 `draft: true`로 두면 사이트에 안 올라간다.
+- **사례 추가·수정은 MDX 파일 하나만 고친다**: 새 사례는 `_template.mdx`를 복사한다. 카드·사이드바·OG 메타·정렬, 사례 페이지 아래 이전·다음 사례(메인 순서), 돌아가기(보던 카드 `#card-<slug>`)는 frontmatter에서 자동으로 만들어진다. `featured: true`인 사례(3개 안팎)는 약력 "사례"와 사례 목록 맨 위 "대표 사례"에 나온다. 쓰는 중에는 `draft: true`로 두면 사이트에 안 올라간다.
 - **본문 쓰는 법**: `<Step title="…">`를 한 줄로 쓰면 문장 그대로, 줄을 바꿔 `- `로 쓰면 목록이 된다. 단계마다 처음 보이는 내용은 핵심 2~3줄로 두고, 세부는 `<More>` 안에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다. 따옴표·`~`·주소는 그대로 나온다(smartypants·gfm 꺼 둠).
 - **그림·코드는 관련 단계 바로 뒤에 둔다**: `</Steps>`로 단계 목록을 닫고 그림을 넣은 뒤 `<Steps>`로 다시 연다(사례 맨 끝에 모으지 않는다).
 - **코드**: 실제 코드(XML 등)는 `code/` 폴더 파일로 두고 `<Code label="… 예시" code={…} />`(가로 스크롤, `[[가릴 부분]]`은 가림 표시, 주석은 흐리게). MDX 안에 직접 쓰면 줄 앞 공백이 2칸씩 사라진다. 번호 매긴 단계 설명은 `<CodeSteps code={`…`} />`(줄마다 한 단계, `//` 줄은 흐리게).
