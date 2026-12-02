@@ -18,8 +18,9 @@ const cases = defineCollection({
     group: z.string(),            // 사례 목록 묶음(src/data/sections.ts의 group id)
     sortDate: z.string(),         // 정렬용 시작 시점(YYYY-MM, 모르면 YYYY)
     sidebarLabel: z.string(),     // 사이드바에 보이는 짧은 이름
-    // AI 관여 정도. lead = AI가 구현하고 본인은 요구사항·방향·검증, assist = 본인이 작업하고 AI는 조사·검토 보조. 없으면 표시 안 함
-    ai: z.enum(["lead", "assist"]).optional(),
+    // AI 관여 정도. lead = AI가 구현하고 본인은 요구사항·방향·검증, partial = 기반은 본인이 직접·나머지는 AI 구현(aiNote로 나눠 적음), assist = 본인이 작업하고 AI는 조사·검토 보조. 없으면 표시 안 함
+    ai: z.enum(["lead", "partial", "assist"]).optional(),
+    aiNote: z.string().optional(), // 기본 설명 대신 쓸 문장(본인이 한 부분과 AI가 한 부분이 섞일 때)
     aiTool: z.string().optional(), // 쓴 AI 이름(예: Claude Code, ChatGPT). 모르면 생략하면 "AI"로 나온다
     featured: z.boolean().default(false), // true면 첫 화면 약력과 사례 목록 맨 위 "대표 사례"에 나온다(3개 안팎)
     draft: z.boolean().default(false), // true면 사이트에 올리지 않는다
