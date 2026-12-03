@@ -65,6 +65,12 @@ aiTool: "Claude Code"
 </More>
 </Step>
 
+</Steps>
+
+<Shot src="bookmate-deploy-flow.svg" alt="북메이트 배포 흐름도: 개발 PC에서 master에 push → GitHub Actions가 JDK 21을 준비하고 실제 Oracle 컨테이너로 전체 테스트 60개를 돌린 뒤 war를 미니PC로 전송 → 미니PC에서 7일 지난 백업 정리, 기존 서버 종료, 기존 war 백업, 서버 환경변수에서 DB 정보 읽기, 새 버전 실행 → 로컬 훅이 읽기 전용 스모크 테스트 실행. 테스트가 하나라도 실패하면 war를 만들지 않고 멈춰 운영 서버는 이전 버전 그대로" width={880} height={420}>push부터 배포 확인까지의 흐름. 테스트를 통과하지 못하면 서버에는 아무것도 바뀌지 않습니다.</Shot>
+
+<Steps>
+
 <Step title="운영">서버 감시, 백업, 보안 점검은 [미니PC 서버 운영](minipc-game-server.html)과 [운영 서버 보안 재점검](bookmate-security-review.html)에 정리했습니다.</Step>
 
 <Step title="링크">서비스 [bookmate.p-e.kr](https://bookmate.p-e.kr) · 코드 [github.com/ar2723/Bookmate](https://github.com/ar2723/Bookmate)</Step>

@@ -66,9 +66,9 @@
     <text x="750" y="305" text-anchor="middle" font-weight="700">마인크래프트 서버</text>
     <text x="750" y="324" text-anchor="middle" font-size="12" fill="#555">Java · 8GB 힙</text>
     <text x="674" y="352">· systemd 상시 가동,</text>
-    <text x="674" y="372">  죽으면 자동 재시작</text>
+    <text x="688" y="372">죽으면 자동 재시작</text>
     <text x="674" y="397">· 6시간마다 재시작,</text>
-    <text x="674" y="417">  접속자 있으면 건너뜀</text>
+    <text x="688" y="417">접속자 있으면 건너뜀</text>
     <text x="674" y="442">· 허용 목록·정품 인증</text>
   </g>
 
