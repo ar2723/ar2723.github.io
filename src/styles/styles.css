@@ -256,7 +256,16 @@ dl.steps li ul { margin-top: 4px; }
 .flows a, .shot a { display: block; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .flows a { background: #f5f5f5; }
 .flows img, .shot img { display: block; width: 100%; height: auto; }
-.flows figcaption, .shot figcaption, .xml figcaption { font-size: 0.82rem; color: var(--muted); }
+.flows figcaption, .shot figcaption, .xml figcaption, .table figcaption { font-size: 0.82rem; color: var(--muted); }
+
+/* 표: 버전 비교 등. 좁은 화면에서는 표만 가로로 밀어서 봄 */
+.table { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.table .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 6px; }
+.table table { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+.table th, .table td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table thead th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table td:nth-child(2), .table td:nth-child(3) { font-family: var(--font-mono); font-size: 0.8rem; white-space: nowrap; }
 
 /* 코드 블록: 줄을 접지 않고 가로로 밀어서 봄 */
 .code {

@@ -42,14 +42,7 @@ import code1 from './code/metlife-jsp-exposure-1.conf?raw';
 
 </Steps>
 
-<figure class="xml">
-<CodeSteps code={`// 요청이 처리되는 흐름
-1. 브라우저 요청 → IHS(웹서버)가 먼저 받음
-2. plugin-cfg.xml 경로 규칙(/앱경로/*)에 맞으면 → WebSphere가 JSP를 실행해 화면 응답
-3. 규칙에 맞지 않으면 → IHS가 DocumentRoot(war 폴더)에서 파일을 직접 읽어 응답
-4. IHS는 JSP를 실행하지 못하므로 → 소스 코드가 텍스트로 그대로 내려감`} />
-<figcaption>JSP 건에서 애플리케이션 필터가 효과가 없던 이유입니다. 문제 요청은 WAS까지 오지 않고 웹서버에서 끝나고 있었습니다.</figcaption>
-</figure>
+<Shot src="jsp-request-flow.svg" alt="JSP 요청 흐름도: 브라우저 요청을 IHS(웹서버)가 먼저 받아 경로 규칙으로 나눔. /앱경로/* 요청은 플러그인 규칙에 맞아 WebSphere로 가고, Spring 필터·web.xml 검사 뒤 JSP를 실행해 화면(HTML)을 응답. 앱 경로 없이 .jsp로 바로 온 요청은 IHS가 DocumentRoot(war 폴더)에서 파일을 직접 읽는데, JSP를 실행하지 못해 소스가 텍스트로 노출됨. 애플리케이션 필터는 WAS 안에서만 동작해 이 경로에는 효과가 없었음. 조치로 IHS 설정에 .jsp 직접 요청 거부 규칙을 추가해 이 경로는 403으로 끝남" width={880} height={450}>JSP 건에서 애플리케이션 필터가 효과가 없던 이유. 문제 요청은 WAS까지 오지 않고 웹서버에서 끝나고 있었습니다.</Shot>
 
 <Steps>
 <Step title="조치">

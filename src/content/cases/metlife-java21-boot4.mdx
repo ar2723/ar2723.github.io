@@ -17,6 +17,25 @@ import code1 from './code/metlife-java21-boot4-1.java?raw';
 
 <Lead>마이데이터 시스템 API 저장소를 Java 1.8·Spring Boot 2.2.6에서 Java 21·Spring Boot 4로 올려 로컬 테스트까지 마쳤고, 개발계·연계 테스트가 남아 있습니다. 지원이 끝난 버전이라 보안 패치와 라이브러리 업데이트를 받을 수 없는 상태였습니다.</Lead>
 
+<figure class="table">
+<div class="scroll" tabindex="0" role="region" aria-label="버전 비교 표, 가로로 스크롤">
+<table>
+<thead><tr><th>항목</th><th>전</th><th>후</th><th>같이 바뀐 것</th></tr></thead>
+<tbody>
+<tr><td>Java</td><td>1.8</td><td>21</td><td>지원이 끝난 버전에서 LTS로</td></tr>
+<tr><td>Spring Boot</td><td>2.2.6</td><td>4</td><td>Spring Framework 7: `HttpHeaders` 변경 대응</td></tr>
+<tr><td>Hibernate</td><td>Boot 2.2 기본</td><td>7</td><td>`@Where` 제거 대응</td></tr>
+<tr><td>패키지</td><td>javax</td><td>jakarta</td><td>JDK에 남은 `javax.sql`·`javax.crypto`는 그대로</td></tr>
+<tr><td>jjwt</td><td>0.9.1</td><td>0.12</td><td>0.9.1은 Java 11에서 빠진 JAXB에 의존</td></tr>
+<tr><td>QueryDSL</td><td>원본 + Gradle 플러그인</td><td>OpenFeign 포크</td><td>플러그인 대신 `annotationProcessor`</td></tr>
+<tr><td>OAuth</td><td>spring-cloud-starter-oauth2</td><td>제거</td><td>Boot 4에서 빌드되지 않고 사용처 없음</td></tr>
+<tr><td>Jackson</td><td>2</td><td>3</td><td>날짜 기본 형식이 ISO 문자열로 바뀌어 연계 확인 예정</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>버전을 올리며 바뀐 것. 자세한 이유는 아래 단계에 있습니다.</figcaption>
+</figure>
+
 <Steps>
 <Step title="기준 잡기">외부 API 노출 경로를 관리하는 채널 저장소는 유지보수 담당 개발자가 먼저 마이그레이션했고, 저는 그 수정 내역을 참고해 시스템 API 저장소를 맡았습니다. Gradle과 사내 라이브러리 모두 처음이라, 먼저 끝난 채널 저장소의 `build.gradle`·Gradle Wrapper 변경 내역을 기준으로 차이를 정리하고 의존성과 설정을 맞췄습니다.</Step>
 

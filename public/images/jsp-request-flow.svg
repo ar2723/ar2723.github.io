@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="450" viewBox="0 0 880 450" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+  </defs>
+  <rect width="880" height="450" fill="#fff"/>
+
+  <!-- 연결선 -->
+  <g fill="none" stroke-width="1.5">
+    <line x1="130" y1="200" x2="178" y2="200" stroke="#333" marker-end="url(#a)"/>
+    <path d="M330,170 L370,170 L370,95 L418,95" stroke="#333" marker-end="url(#a)"/>
+    <path d="M330,230 L370,230 L370,305 L418,305" stroke="#b3261e" marker-end="url(#r)"/>
+    <line x1="670" y1="95" x2="698" y2="95" stroke="#333" marker-end="url(#a)"/>
+    <line x1="670" y1="305" x2="698" y2="305" stroke="#b3261e" marker-end="url(#r)"/>
+  </g>
+
+  <g font-size="13" fill="#222">
+    <!-- 브라우저 -->
+    <rect x="20" y="175" width="110" height="50" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="75" y="205" text-anchor="middle" font-size="14" font-weight="700">브라우저</text>
+
+    <!-- IHS -->
+    <rect x="180" y="150" width="150" height="100" rx="6" fill="#1d5c8c"/>
+    <text x="255" y="187" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">IHS (웹서버)</text>
+    <text x="255" y="210" text-anchor="middle" fill="#cfe0ee">요청을 먼저 받고</text>
+    <text x="255" y="228" text-anchor="middle" fill="#cfe0ee">경로 규칙으로 나눔</text>
+
+    <!-- WAS 경로 -->
+    <rect x="420" y="40" width="250" height="110" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="434" y="61" font-size="12" fill="#555">/앱경로/* 요청 · 플러그인 규칙에 맞음</text>
+    <text x="434" y="87" font-size="14" font-weight="700">WebSphere (WAS)</text>
+    <text x="434" y="110">Spring 필터·web.xml 검사</text>
+    <text x="434" y="130">→ JSP를 실행</text>
+    <rect x="700" y="65" width="160" height="60" rx="6" fill="#eaf1f7" stroke="#1d5c8c" stroke-width="1.5"/>
+    <text x="780" y="100" text-anchor="middle" font-weight="700" fill="#1d5c8c">화면(HTML) 응답</text>
+
+    <text x="420" y="176" font-size="12" fill="#555">애플리케이션에서 건 필터는 이 안에서만 동작해서,</text>
+    <text x="420" y="194" font-size="12" fill="#555">아래 경로에는 효과가 없었음</text>
+
+    <!-- DocumentRoot 경로 -->
+    <rect x="420" y="250" width="250" height="110" rx="6" fill="#fff" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="434" y="271" font-size="12" fill="#555">앱 경로 없이 .jsp로 바로 온 요청</text>
+    <text x="434" y="297" font-size="14" font-weight="700">DocumentRoot (war 폴더)</text>
+    <text x="434" y="320">IHS가 파일을 직접 읽음</text>
+    <text x="434" y="340">→ JSP를 실행하지 못함</text>
+    <rect x="700" y="275" width="160" height="60" rx="6" fill="#fbeceb" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="780" y="301" text-anchor="middle" font-weight="700" fill="#b3261e">JSP 소스가</text>
+    <text x="780" y="320" text-anchor="middle" font-weight="700" fill="#b3261e">텍스트로 노출</text>
+  </g>
+
+  <!-- 조치 -->
+  <rect x="420" y="380" width="440" height="50" rx="6" fill="#eaf1f7"/>
+  <text x="640" y="402" text-anchor="middle" font-size="13" font-weight="700" fill="#1d5c8c">조치: IHS 설정에 .jsp 직접 요청 거부 규칙 추가</text>
+  <text x="640" y="420" text-anchor="middle" font-size="12" fill="#555">빨간 경로는 403으로 끝나고, 정상 경로(위)는 그대로 WAS로 감</text>
+</svg>

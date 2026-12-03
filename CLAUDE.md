@@ -31,6 +31,7 @@
 - **본문 쓰는 법**: `<Step title="…">`를 한 줄로 쓰면 문장 그대로, 줄을 바꿔 `- `로 쓰면 목록이 된다. 단계마다 처음 보이는 내용은 핵심 2~3줄로 두고, 세부는 `<More>` 안에 넣는다. 같은 작업을 여러 사례에 반복하지 않고 한 곳에 쓴 뒤 링크한다. 따옴표·`~`·주소는 그대로 나온다(smartypants·gfm 꺼 둠).
 - **그림·코드는 관련 단계 바로 뒤에 둔다**: `</Steps>`로 단계 목록을 닫고 그림을 넣은 뒤 `<Steps>`로 다시 연다(사례 맨 끝에 모으지 않는다).
 - **코드**: 실제 코드(XML 등)는 `code/` 폴더 파일로 두고 `<Code label="… 예시" code={…} />`(가로 스크롤, `[[가릴 부분]]`은 가림 표시, 주석은 흐리게). MDX 안에 직접 쓰면 줄 앞 공백이 2칸씩 사라진다. 번호 매긴 단계 설명은 `<CodeSteps code={`…`} />`(줄마다 한 단계, `//` 줄은 흐리게).
+- **표**: gfm을 꺼 두어 마크다운 표는 안 된다. `<figure class="table"><div class="scroll" tabindex="0" role="region" aria-label="…">`<table>…`</div><figcaption>`로 쓴다(`metlife-java21-boot4` 참고, 2·3열은 고정폭 글꼴).
 - **링크·그림**: 새 탭 링크는 `<NewTab href>`, 그림은 `<Shot src alt width height>`(캡션 뒤 "(누르면 크게 보기)" 자동). 화면 낭독기용 안내와 인쇄 시 숨김이 컴포넌트에 들어 있다.
 - **실무는 최신순**: `sortDate`(YYYY-MM)로 회사 안 사례가 자동 정렬된다. 회사 순서는 `sections.ts`에 최신 회사부터 적는다(경력 타임라인과 같게). 기간만 있고 월이 없는 사례는 사용자에게 월을 확인한다. 나머지 분류는 오래된 것부터.
 - **Open Graph**: `og:title` = `<title>`, `og:description` = `summary`, `og:url`·`canonical` = `https://ar2723.github.io/cases/<slug>.html`(자동). 미리보기 이미지는 모든 페이지 공통 `images/og.png`(원본 `public/images/og-card.html`을 1200×630으로 캡처).
