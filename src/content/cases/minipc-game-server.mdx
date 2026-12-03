@@ -18,6 +18,8 @@ aiNote: "SSH 접속 설정, 도메인 발급, 공유기 DHCP·포트포워딩 �
 
 <Lead>집에 둔 미니PC 한 대에서 북메이트 웹 서비스를 운영하고, 취미로 친구 2~3명과 쓰는 Java 기반 마인크래프트 서버(8GB 힙)도 함께 올려 24시간 가동하고 있습니다. 클라우드 없이 물리 서버를 운영하면서 보안, 감시, 백업, 접속 관리를 하나씩 갖춰 나갔습니다.</Lead>
 
+<Shot src="minipc-architecture.svg" alt="미니PC 서버 구성도: 북메이트 사용자, UptimeRobot 외부 감시, 관리자·GitHub Actions 배포, 게임 친구가 공유기 포트포워딩을 거쳐 미니PC로 들어옴. 미니PC(Ubuntu 24.04)는 방화벽과 fail2ban 뒤에 nginx(HTTPS) → 북메이트(Spring Boot) → Oracle DB 컨테이너, SSH(키 인증), 마인크래프트 서버(systemd 상시 가동, 6시간마다 재시작하되 접속자 있으면 건너뜀)가 있고, 월드·DB·war 백업과 전력·렉·로그 감시를 함" width={880} height={640}>미니PC 한 대의 전체 구성. 포트 번호와 주소는 넣지 않았습니다.</Shot>
+
 <Steps>
 
 <Step title="보안">

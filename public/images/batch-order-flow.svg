@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="880" height="500" fill="#fff"/>
+
+  <!-- 열 제목 -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <text x="220" y="36" fill="#1d5c8c">원래 순서</text>
+    <text x="660" y="36" fill="#b3261e">바꾼 순서 (회선 지연 때문에)</text>
+  </g>
+  <line x1="440" y1="20" x2="440" y2="480" stroke="#ddd"/>
+
+  <g font-size="14" fill="#222">
+    <!-- 왼쪽: 원래 순서 -->
+    <rect x="40" y="60" width="360" height="60" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="56" y="85" font-weight="700">① 취소 매출 배치</text>
+    <text x="56" y="107" font-size="13" fill="#555">결제 취소를 반영하고 포인트를 복구</text>
+    <line x1="220" y1="120" x2="220" y2="148" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="40" y="150" width="360" height="60" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="56" y="175" font-weight="700">② 환급 배치</text>
+    <text x="56" y="197" font-size="13" fill="#555">취소된 결제는 빼고 환급</text>
+    <line x1="220" y1="210" x2="220" y2="238" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="40" y="240" width="360" height="50" rx="6" fill="#eaf1f7" stroke="#1d5c8c" stroke-width="1.5"/>
+    <text x="220" y="270" text-anchor="middle" font-weight="700" fill="#1d5c8c">취소된 결제에는 환급이 나가지 않음</text>
+
+    <!-- 오른쪽: 바꾼 순서 -->
+    <rect x="480" y="60" width="360" height="60" rx="6" fill="#fff" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="496" y="85" font-weight="700">① 환급 배치</text>
+    <text x="496" y="107" font-size="13" fill="#b3261e">취소가 아직 반영되지 않아, 취소될 결제에도 환급</text>
+    <line x1="660" y1="120" x2="660" y2="148" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="480" y="150" width="360" height="60" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="496" y="175" font-weight="700">② 취소 매출 배치</text>
+    <text x="496" y="197" font-size="13" fill="#555">결제 취소를 반영하고 포인트를 복구</text>
+    <line x1="660" y1="210" x2="660" y2="238" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="480" y="240" width="360" height="60" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="496" y="265" font-weight="700">③ 고객</text>
+    <text x="496" y="287" font-size="13" fill="#555">복구된 포인트로 다른 결제에 차감 신청</text>
+    <line x1="660" y1="300" x2="660" y2="328" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="480" y="330" width="360" height="60" rx="6" fill="#f4f4f4" stroke="#999"/>
+    <text x="496" y="355" font-weight="700">④ 환급 배치 (다음 회차)</text>
+    <text x="496" y="377" font-size="13" fill="#555">새로 차감 신청한 결제에 환급</text>
+    <line x1="660" y1="390" x2="660" y2="418" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <rect x="480" y="420" width="360" height="56" rx="6" fill="#fbeceb" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="660" y="443" text-anchor="middle" font-weight="700" fill="#b3261e">같은 포인트로 두 번 환급 (①과 ④)</text>
+    <text x="660" y="464" text-anchor="middle" font-size="13" fill="#555">→ 환급 취소 전문으로 약 300만 원 회수</text>
+  </g>
+</svg>

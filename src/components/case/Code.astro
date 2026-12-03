@@ -1,6 +1,6 @@
 ---
 // 가로로 밀어 보는 실제 코드(XML, 설정, Java 등).
-// code 안에서 [[가릴 부분]]은 가림 표시가 되고, 주석(<!-- -->, 줄 맨 앞 #, 공백 뒤 //)은 흐리게 표시된다.
+// code 안에서 [[가릴 부분]]은 가림 표시가 되고, 주석(<!-- -->, 줄 맨 앞 #·SQL --, 공백 뒤 //)은 흐리게 표시된다.
 interface Props { label: string; code: string }
 const { label, code } = Astro.props;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -10,6 +10,7 @@ const html = esc(code)
   .split('\n')
   .map(line => line
     .replace(/^(#.*)$/, '<span class="c">$1</span>')
+    .replace(/^(\s*)(--(?!&gt;).*)$/, '$1<span class="c">$2</span>')
     .replace(/(^|\s)(\/\/.*)$/, '$1<span class="c">$2</span>'))
   .join('\n');
 ---
