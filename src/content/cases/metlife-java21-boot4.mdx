@@ -1,9 +1,9 @@
 ---
 title: "Java 1.8·Spring Boot 2.2 API를 Java 21·Boot 4로 올리며 만난 문제들"
-summary: "먼저 전환을 마친 다른 저장소를 기준으로 의존성을 고치고, 전체 API 목록을 정리해 로컬 테스트까지 마쳤습니다."
+summary: "먼저 전환을 마친 다른 저장소를 기준으로 의존성을 고치고, 전체 API 목록을 정리해 테스트한 뒤 운영에 반영했습니다."
 description: "Java 1.8·Spring Boot 2.2 API를 Java 21·Boot 4로 올리며 만난 문제들"
 tag: "전환"
-period: "2026.10 –"
+period: "2026.10 – 12"
 meta:
   - "Gradle · Hibernate 7 · QueryDSL · jjwt 0.12"
 group: "metlife"
@@ -15,7 +15,7 @@ aiTool: "Claude"
 
 import code1 from './code/metlife-java21-boot4-1.java?raw';
 
-<Lead>마이데이터 시스템 API 저장소를 Java 1.8·Spring Boot 2.2.6에서 Java 21·Spring Boot 4로 올려 로컬 테스트까지 마쳤고, 개발계·연계 테스트가 남아 있습니다. 지원이 끝난 버전이라 보안 패치와 라이브러리 업데이트를 받을 수 없는 상태였습니다.</Lead>
+<Lead>마이데이터 시스템 API 저장소를 Java 1.8·Spring Boot 2.2.6에서 Java 21·Spring Boot 4로 올려 2026년 12월 운영에 반영했습니다. 반영 후 이상은 없었습니다. 지원이 끝난 버전이라 보안 패치와 라이브러리 업데이트를 받을 수 없는 상태였습니다.</Lead>
 
 <figure class="table">
 <div class="scroll" tabindex="0" role="region" aria-label="버전 비교 표, 가로로 스크롤">
@@ -29,7 +29,6 @@ import code1 from './code/metlife-java21-boot4-1.java?raw';
 <tr><td>jjwt</td><td>0.9.1</td><td>0.12</td><td>0.9.1은 Java 11에서 빠진 JAXB에 의존</td></tr>
 <tr><td>QueryDSL</td><td>원본 + Gradle 플러그인</td><td>OpenFeign 포크</td><td>플러그인 대신 `annotationProcessor`</td></tr>
 <tr><td>OAuth</td><td>spring-cloud-starter-oauth2</td><td>제거</td><td>Boot 4에서 빌드되지 않고 사용처 없음</td></tr>
-<tr><td>Jackson</td><td>2</td><td>3</td><td>날짜 기본 형식이 ISO 문자열로 바뀌어 연계 확인 예정</td></tr>
 </tbody>
 </table>
 </div>
@@ -69,9 +68,9 @@ import code1 from './code/metlife-java21-boot4-1.java?raw';
 </figure>
 
 <Steps>
-<Step title="테스트">사내 Copilot Chat으로 컨트롤러를 훑어 전체 API 목록을 정리하고, 목록을 따라 로컬에서 API를 하나씩 호출해 확인했습니다.</Step>
+<Step title="테스트">사내 Copilot Chat으로 컨트롤러를 훑어 전체 API 목록을 정리하고, 목록을 따라 로컬에서 API를 하나씩 호출해 확인했습니다. 이후 개발계와 마이데이터 다른 저장소와의 연계는 통합 테스트로 확인해 통과했습니다.</Step>
 
-<Step title="남은 것">개발계 테스트와 마이데이터 다른 저장소와의 연계 테스트가 남아 있습니다. Jackson 3는 날짜를 ISO 문자열로 쓰는 게 기본이라, 받는 쪽이 기대하는 형식도 함께 확인할 예정입니다.</Step>
+<Step title="운영 반영">2026년 12월 운영에 반영했고, 반영 후 이상은 없었습니다.</Step>
 
 <Step title="남긴 것">
 - 먼저 끝난 저장소와의 차이부터 정리하니, 처음 다루는 빌드 도구에서도 무엇을 바꿔야 하는지가 분명해졌습니다.
