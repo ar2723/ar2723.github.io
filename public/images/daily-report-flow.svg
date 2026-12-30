@@ -16,7 +16,7 @@
     <text x="110" y="88" text-anchor="middle" font-size="15" font-weight="700">미니PC</text>
     <text x="110" y="110" text-anchor="middle" fill="#1d5c8c" font-weight="700">매일 06:45 수집</text>
     <text x="34" y="140">· 지난 24시간의</text>
-    <text x="48" y="160">접속·재시작·보안 로그</text>
+    <text x="48" y="160">웹·SSH·시스템 로그</text>
     <text x="34" y="185">· JSON으로 정리</text>
     <text x="34" y="210">· 접속 IP는 가리고</text>
     <text x="48" y="230">공격 IP만 남김</text>
@@ -34,7 +34,7 @@
     <text x="555" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">클라우드 예약 작업</text>
     <text x="555" y="132" text-anchor="middle" fill="#cfe0ee" font-weight="700">매일 07:00</text>
     <text x="474" y="162" fill="#fff">· 데이터를 읽고</text>
-    <text x="488" y="182" fill="#fff">보고서 2건 작성</text>
+    <text x="488" y="182" fill="#fff">보안 보고서 작성</text>
     <text x="474" y="207" fill="#fff">· 저장소 읽기와</text>
     <text x="488" y="227" fill="#fff">Notion 연결만 사용</text>
 
@@ -42,10 +42,9 @@
     <rect x="695" y="60" width="165" height="190" rx="6" fill="#f4f4f4" stroke="#999"/>
     <text x="777" y="88" text-anchor="middle" font-size="15" font-weight="700">Notion</text>
     <text x="777" y="108" text-anchor="middle" font-size="15" font-weight="700">데이터베이스</text>
-    <text x="709" y="140">· 활동 보고서</text>
-    <text x="709" y="162">· 보안 점검 보고서</text>
-    <text x="709" y="192">· 상태: 정상·주의·경고</text>
-    <text x="709" y="222">· 같은 날짜는 덮어씀</text>
+    <text x="709" y="145">· 보안 점검 보고서</text>
+    <text x="709" y="175">· 상태: 정상·주의·경고</text>
+    <text x="709" y="205">· 같은 날짜는 덮어씀</text>
   </g>
 
   <!-- 화살표 -->
